@@ -80,6 +80,19 @@
   color: #4CAF50;
 }
 
+.arrowIcon {
+  font-size: 0.78em;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.footerLinks a:hover .arrowIcon,
+.footerLinksRight a:hover .arrowIcon,
+.connectBtn:hover .arrowIcon {
+  transform: rotate(-45deg) translateX(3px);
+}
+
 .contactInfo {
   color: #fff;
   font-size: clamp(1.25rem, 3.2vw, 2.35rem);

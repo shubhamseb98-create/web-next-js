@@ -1,8 +1,14 @@
 'use client';
-import { motion } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
+import 'swiper/css';
 import { fadeUp, staggerContainer, staggerItem, viewportOptions } from '../animations/variants';
+import { useIsMobile } from '../hooks/useIsMobile';
 import styles from '../../../../css/webtycoons/WhyChooseUs.module.css';
 import Image from 'next/image';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { 
   Layout, 
   MonitorSmartphone, 
@@ -62,41 +68,22 @@ const fallbackIcons = [Layout, MonitorSmartphone, SearchCheck, Zap, Sliders, Lay
 const fallbackTags = ['Intuitive UI/UX', 'Cross-Platform', 'Search Optimized', 'Sub-Second Speed', 'Effortless CMS', 'Infinite Scale'];
 
 const WhyChooseUs = ({ whyChooseData, homeExtraData }) => {
+  const sectionRef = useRef(null);
+  const swiperRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.08 });
+  const isMobile = useIsMobile();
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const activeItems = Array.isArray(whyChooseData) && whyChooseData.length > 0
     ? whyChooseData.filter(item => (item.status ? item.status === 'active' : true))
     : [];
 
   const displayItems = activeItems.length > 0 ? activeItems : defaultFeatures;
+  const isLoopEnabled = displayItems.length >= 4;
 
   const sectionLabel = homeExtraData?.choose_subtitle || 'Why Choose WebTycoons';
   const rawTitle = homeExtraData?.choose_title || 'What Makes Us Great as a *Best Website Designing Company* in Delhi?';
   const sectionDesc = homeExtraData?.choose_description || 'Before creating a website we think by putting ourselves in your customer\'s shoes. The process starts with strategic discussion followed by meticulous conceptualization to engineer the perfect high-converting web project.';
-
-  // Format title: wrap words with *asterisks* in titleHighlight, or highlight 'Best Website Designing Company'
-  const renderTitle = (text) => {
-    if (!text) return null;
-    const parts = text.split('*');
-    if (parts.length > 1) {
-      return parts.map((part, i) => 
-        i % 2 === 1 ? (
-          <span key={i} className={styles.titleHighlight}>{part}</span>
-        ) : (
-          part
-        )
-      );
-    }
-    if (text.includes('Best Website Designing Company')) {
-      const sub = text.split('Best Website Designing Company');
-      return (
-        <>
-          {sub[0]}
-          <span className={styles.titleHighlight}>Best Website Designing Company</span>
-          {sub[1]}
-        </>
-      );
-    }
-    return text;
-  };
 
   // Mouse move handler for spotlight effect on cards
   const handleMouseMove = (e) => {
@@ -106,8 +93,60 @@ const WhyChooseUs = ({ whyChooseData, homeExtraData }) => {
     currentTarget.style.setProperty('--mouse-y', `${clientY - top}px`);
   };
 
+  const renderCardInner = (item, index) => {
+    const IconComponent = item.icon && typeof item.icon !== 'string'
+      ? item.icon
+      : fallbackIcons[index % fallbackIcons.length];
+    const isImage = typeof item.icon === 'string' && (item.icon.startsWith('http') || item.icon.startsWith('/'));
+    const numStr = String(index + 1).padStart(2, '0');
+    const tag = item.tag || fallbackTags[index % fallbackTags.length];
+    const content = item.content || item.desc || '';
+
+    return (
+      <>
+        {/* Large Background Watermark Number */}
+        <span className={styles.watermarkNumber} aria-hidden="true">
+          {numStr}
+        </span>
+
+        {/* Top Row: Icon + Badge */}
+        <div className={styles.cardTop}>
+          <div className={styles.iconBox}>
+            {isImage ? (
+              <Image
+                src={item.icon}
+                alt={item.title || 'Feature'}
+                width={32}
+                height={32}
+                className="object-contain"
+              />
+            ) : (
+              <IconComponent size={28} strokeWidth={1.8} />
+            )}
+          </div>
+          <span className={styles.badgeNumber}>{numStr}</span>
+        </div>
+
+        {/* Card Title & Description */}
+        <h3 className={styles.cardTitle}>{item.title}</h3>
+        <div
+          className={styles.cardDesc}
+          dangerouslySetInnerHTML={{ __html: content }}
+        />
+
+        {/* Footer with Tag and Arrow */}
+        <div className={styles.cardFooter}>
+          <span className={styles.featureTag}>{tag}</span>
+          <div className={styles.arrowCircle}>
+            <ArrowUpRight size={17} strokeWidth={2.2} />
+          </div>
+        </div>
+      </>
+    );
+  };
+
   return (
-    <section className={styles.section} id="why-choose-us">
+    <section className={styles.section} id="why-choose-us" ref={sectionRef}>
       <div className={styles.ambientGlowTop} />
       <div className={styles.gridPattern} />
 
@@ -135,71 +174,129 @@ const WhyChooseUs = ({ whyChooseData, homeExtraData }) => {
           />
         </motion.div>
 
-        {/* 6 Cards Grid with Spotlight */}
+        {/* Normal Grid Layout (Tablet & Desktop >= 768px) */}
         <motion.div 
           className={styles.gridContainer}
           variants={staggerContainer(0.1, 0.08)}
           initial="hidden"
-          whileInView="visible"
-          viewport={viewportOptions}
+          animate={isInView ? 'visible' : 'hidden'}
         >
-          {displayItems.map((item, index) => {
-            const IconComponent = item.icon && typeof item.icon !== 'string' 
-              ? item.icon 
-              : fallbackIcons[index % fallbackIcons.length];
-            const isImage = typeof item.icon === 'string' && (item.icon.startsWith('http') || item.icon.startsWith('/'));
-            const numStr = String(index + 1).padStart(2, '0');
-            const tag = item.tag || fallbackTags[index % fallbackTags.length];
-            const content = item.content || item.desc || '';
-
-            return (
-              <motion.div 
-                key={item._id || item.id || index}
-                className={styles.card}
-                variants={staggerItem}
-                onMouseMove={handleMouseMove}
-              >
-                {/* Large Background Watermark Number */}
-                <span className={styles.watermarkNumber} aria-hidden="true">
-                  {numStr}
-                </span>
-
-                {/* Top Row: Icon + Badge */}
-                <div className={styles.cardTop}>
-                  <div className={styles.iconBox}>
-                    {isImage ? (
-                      <Image 
-                        src={item.icon} 
-                        alt={item.title || 'Feature'} 
-                        width={32} 
-                        height={32} 
-                        className="object-contain" 
-                      />
-                    ) : (
-                      <IconComponent size={28} strokeWidth={1.8} />
-                    )}
-                  </div>
-                  <span className={styles.badgeNumber}>{numStr}</span>
-                </div>
-
-                {/* Card Title & Description */}
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <div 
-                  className={styles.cardDesc} 
-                  dangerouslySetInnerHTML={{ __html: content }} 
-                />
-
-                {/* Footer with Tag and Arrow */}
-                <div className={styles.cardFooter}>
-                  <span className={styles.featureTag}>{tag}</span>
-                  <div className={styles.arrowCircle}>
-                    <ArrowUpRight size={17} strokeWidth={2.2} />
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {displayItems.map((item, index) => (
+            <motion.div 
+              key={item._id || item.id || index}
+              className={styles.card}
+              variants={staggerItem}
+              onMouseMove={handleMouseMove}
+            >
+              {renderCardInner(item, index)}
+            </motion.div>
+          ))}
         </motion.div>
+
+        {/* Mobile Slider Layout (Active only below 768px) */}
+        <div className={styles.mobileCarouselWrapper}>
+          {isMobile && (
+            <>
+              <Swiper
+                direction="horizontal"
+                modules={[Autoplay]}
+                slidesPerView={1.14}
+                centeredSlides={true}
+                spaceBetween={14}
+                loop={isLoopEnabled}
+                grabCursor={true}
+                observer={true}
+                observeParents={true}
+                autoplay={{
+                  delay: 3800,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                speed={550}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                  setActiveIndex(swiper.realIndex ?? 0);
+                }}
+                onDestroy={() => {
+                  swiperRef.current = null;
+                }}
+                onSlideChange={(swiper) => {
+                  setActiveIndex(swiper.realIndex ?? 0);
+                }}
+                className={styles.mobileSwiper}
+                breakpoints={{
+                  320: {
+                    slidesPerView: 1.14,
+                    centeredSlides: true,
+                    spaceBetween: 14,
+                  },
+                  480: {
+                    slidesPerView: 1.24,
+                    centeredSlides: true,
+                    spaceBetween: 16,
+                  },
+                  640: {
+                    slidesPerView: 1.45,
+                    centeredSlides: true,
+                    spaceBetween: 20,
+                  },
+                }}
+              >
+                {displayItems.map((item, index) => (
+                  <SwiperSlide
+                    key={item._id || item.id || index}
+                    className={styles.carouselSlide}
+                  >
+                    <div className={`${styles.card} ${styles.carouselCard}`}>
+                      {renderCardInner(item, index)}
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+
+              {displayItems.length > 1 && (
+                <div className={styles.controls}>
+                  <button
+                    type="button"
+                    className={styles.controlBtn}
+                    aria-label="Previous card"
+                    onClick={() => swiperRef.current?.slidePrev()}
+                  >
+                    <FaChevronLeft />
+                  </button>
+
+                  <div className={styles.dotsPagination}>
+                    {displayItems.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        aria-label={`Go to card ${idx + 1}`}
+                        className={`${styles.dotBtn} ${activeIndex === idx ? styles.activeDot : ''}`}
+                        onClick={() => {
+                          if (!swiperRef.current) return;
+                          if (isLoopEnabled) {
+                            swiperRef.current.slideToLoop(idx, 500);
+                          } else {
+                            swiperRef.current.slideTo(idx, 500);
+                          }
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.controlBtn}
+                    aria-label="Next card"
+                    onClick={() => swiperRef.current?.slideNext()}
+                  >
+                    <FaChevronRight />
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </section>
   );

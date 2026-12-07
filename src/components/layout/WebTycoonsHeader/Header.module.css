@@ -628,7 +628,7 @@
 }
 
 .sideDrawerMenu[data-open="true"] .header__shapes {
-  opacity: 1;
+  opacity: 0.75;
 }
 
 .header__shapes::before {
@@ -668,24 +668,27 @@
   height: auto;
   margin: var(--shape-top, 0%) 0 0 var(--shape-left, 0%);
   translate: -50% -50%;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.7));
+  filter: blur(14px);
+  will-change: filter;
 }
 
 .header__shapes .shape path {
-  fill: rgba(255, 255, 255, 0.012) !important;
+  fill: currentColor !important;
+  fill-opacity: 0.14;
   stroke: currentColor;
-  stroke-width: 1.8px;
+  stroke-width: 4px;
+  stroke-opacity: 0.8;
   stroke-linejoin: round;
 }
 
-.shape--hexagon {
-  color: rgba(107, 194, 75, 0.75);
-  filter: drop-shadow(0 0 16px rgba(107, 194, 75, 0.45));
+.header__shapes .shape--hexagon {
+  color: rgba(107, 194, 75, 0.5);
+  filter: blur(16px) drop-shadow(0 0 20px rgba(107, 194, 75, 0.35));
 }
 
-.shape--circle {
-  color: rgba(56, 189, 248, 0.75);
-  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.45));
+.header__shapes .shape--circle {
+  color: rgba(56, 189, 248, 0.45);
+  filter: blur(16px) drop-shadow(0 0 20px rgba(56, 189, 248, 0.35));
 }
 
 /* ── Drawer Header ── */

@@ -117,17 +117,17 @@
   margin: 0 auto;
 }
 
-/* Grid layout */
+/* Grid layout (Desktop & Tablet >= 768px) */
 .gridContainer {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: none;
   gap: 26px;
   position: relative;
   z-index: 2;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 768px) {
   .gridContainer {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -137,6 +137,142 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
   }
+}
+
+/* Mobile Carousel Layout (Active below 768px) */
+.mobileCarouselWrapper {
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+@media (min-width: 768px) {
+  .mobileCarouselWrapper {
+    display: none;
+    min-height: 0;
+  }
+}
+
+.mobileSwiper {
+  width: 100%;
+  padding-top: 8px;
+  padding-bottom: 14px;
+  overflow: visible;
+}
+
+.mobileSwiper :global(.swiper-wrapper) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  box-sizing: border-box;
+}
+
+.mobileSwiper :global(.swiper-slide) {
+  flex-shrink: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  box-sizing: border-box !important;
+  opacity: 0.5;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.mobileSwiper :global(.swiper-slide-active) {
+  opacity: 1 !important;
+}
+
+.carouselSlide {
+  height: auto !important;
+  display: flex !important;
+}
+
+.carouselCard {
+  width: 100%;
+  height: 100%;
+  padding: 28px 22px;
+  box-sizing: border-box;
+}
+
+.carouselCard:hover {
+  transform: none;
+}
+
+.mobileSwiper :global(.swiper-slide-active) .carouselCard {
+  border-color: rgba(82, 164, 54, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(124, 227, 88, 0.22),
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(82, 164, 54, 0.16);
+}
+
+.mobileSwiper :global(.swiper-slide-active) .carouselCard::before {
+  opacity: 0.85;
+}
+
+/* Mobile Slider Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+.dotsPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dotBtn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dotBtn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.activeDot {
+  width: 24px;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--clr-primary, #52a436);
+  box-shadow: 0 0 12px rgba(82, 164, 54, 0.6);
+}
+
+.controlBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--clr-white, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.controlBtn:hover {
+  background: var(--clr-primary, #52a436);
+  border-color: var(--clr-primary, #52a436);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(82, 164, 54, 0.4);
 }
 
 /* Card Styling with Spotlight & Depth */

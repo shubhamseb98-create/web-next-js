@@ -3,6 +3,14 @@ import styles from './Footer.module.css';
 import GlobalSetting from "src/app/models/GlobalSetting";
 import { connectDB } from "src/app/lib/config";
 import { Phone, Mail } from 'lucide-react';
+import { FaArrowRight } from 'react-icons/fa';
+
+const companyLinks = [
+  { href: "/", label: "HOME" },
+  { href: "/services", label: "SERVICES" },
+  { href: "/about", label: "ABOUT US" },
+  { href: "/projects", label: "PROJECTS" },
+];
 
 const Footer = async () => {
   let settings = null;
@@ -28,10 +36,14 @@ const Footer = async () => {
           <div className={styles.footerCol}>
             <h5 className={styles.colTitle}>SERVICES & COMPANY</h5>
             <ul className={styles.footerLinks}>
-              <li><Link href="/">↗ HOME</Link></li>
-              <li><Link href="/services">↗ SERVICES</Link></li>
-              <li><Link href="/about">↗ ABOUT US</Link></li>
-              <li><Link href="/projects">↗ PROJECTS</Link></li>
+              {companyLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    <FaArrowRight className={styles.arrowIcon} aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           
@@ -47,7 +59,8 @@ const Footer = async () => {
             </a>
             <div className={styles.btnWrapper}>
               <Link href="/contact" className={styles.connectBtn}>
-                Let's Connect ↗
+                <span>Let's Connect</span>
+                <FaArrowRight className={styles.arrowIcon} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -58,7 +71,8 @@ const Footer = async () => {
               {dynamicSocialLinks.map((social, index) => (
                 <li key={index}>
                   <a href={social.url || social.href || "#"} target="_blank" rel="noopener noreferrer">
-                    ↗ {social.platform?.toUpperCase() || social.name?.toUpperCase() || "LINK"}
+                    <FaArrowRight className={styles.arrowIcon} aria-hidden="true" />
+                    <span>{social.platform?.toUpperCase() || social.name?.toUpperCase() || "LINK"}</span>
                   </a>
                 </li>
               ))}

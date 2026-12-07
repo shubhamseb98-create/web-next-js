@@ -22,7 +22,6 @@ import ExpandingHero from "src/components/features/webtycoons/sections/Expanding
 const ClientsSlider = dynamic(() => import("src/components/features/webtycoons/sections/ClientsSlider"));
 const StatsCounter = dynamic(() => import("src/components/features/webtycoons/sections/StatsCounter"));
 const GsapFeaturedProjects = dynamic(() => import("src/components/features/webtycoons/sections/GsapFeaturedProjects"));
-const WebflowShowcaseProjects = dynamic(() => import("src/components/features/webtycoons/sections/WebflowShowcaseProjects"));
 const WhyChooseUs = dynamic(() => import("src/components/features/webtycoons/sections/WhyChooseUs"));
 const TeamSection = dynamic(() => import("src/components/features/webtycoons/sections/TeamSection"));
 const TestimonialsSection = dynamic(() => import("src/components/features/webtycoons/sections/TestimonialsSection"));
@@ -163,17 +162,6 @@ export default async function WebTycoonsHomePage() {
         }} 
       />
 
-      {/* Webflow-Style 3D Perspective Projects Showcase (New Section Below) */}
-      <WebflowShowcaseProjects 
-        portfolioData={serialize(portfolio)} 
-        sectionData={{
-          ...serialize(featuredProjectsSection),
-          hashtagTitle: '#MadeinWebTycoons',
-          eyebrow: 'WORK IN ACTION',
-          title: 'Crafted with Excellence',
-          intro: 'Explore real-world web applications and digital platforms engineered by WebTycoons.'
-        }} 
-      />
       {/* Why Choose Us - Client Component */}
       <WhyChooseUs whyChooseData={serialize(whyChooses)} homeExtraData={serialize(homeExtra)} />
 

@@ -386,3 +386,31 @@
   color: #ffffff;
   box-shadow: 0 0 15px rgba(82, 164, 54, 0.4);
 }
+
+
+/* ── Timeline Styling for Numbers That Matter ── */
+.timelineCard {
+  position: relative;
+  border-top: 2px solid rgba(82, 164, 54, 0.45);
+}
+
+.timelineMarker {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(82, 164, 54, 0.18);
+  border: 1.5px solid #6edb4a;
+  margin-bottom: 0.75rem;
+}
+
+.timelineStep {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #6edb4a;
+  letter-spacing: 0.04em;
+}

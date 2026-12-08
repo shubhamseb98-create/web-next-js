@@ -48,20 +48,13 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
     return STAT_DEFAULT_ICONS[index % STAT_DEFAULT_ICONS.length];
   };
 
-  // Custom framer-motion based counter to avoid dependency issues
+  // Custom framer-motion based counter (displays exact numbers like 3700 instead of 3.7K)
   const Counter = ({ value }) => {
     const count = useMotionValue(0)
-    const rounded = useTransform(count, (latest) => {
-      if (value >= 1000) {
-        let num = Math.round(latest);
-        if (num === 0) return '0';
-        return (num / 1000).toFixed(1).replace('.0', '') + 'K';
-      }
-      return Math.round(latest).toString()
-    })
+    const rounded = useTransform(count, (latest) => Math.round(latest).toString())
 
     useEffect(() => {
-      const controls = animate(count, value, { duration: 2.5, ease: 'easeOut' })
+      const controls = animate(count, value, { duration: 2.2, ease: 'easeOut' })
       return controls.stop
     }, [value, count])
 
@@ -84,7 +77,7 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
         : cleanLabel.split(' ');
 
       return (
-        <div className={`${styles.statCard} ${extraCardClass}`.trim()}>
+        <div className={`${styles.statCard} ${styles.timelineCard} ${extraCardClass}`.trim()}>
           <Image
             src={typeof stat.image === 'string' ? stat.image : (stat.image?.src || stat.image)}
             alt="Abstract Background"
@@ -126,7 +119,7 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
         <div className="container position-relative z-1">
           <SectionHeading 
             subtitle={homeExtraData?.achievement_subtitle || "Why Choose Us"}
-            title={homeExtraData?.achievement_title || "Numbers That Matter"}
+            title={`${homeExtraData?.achievement_title || "Numbers That Matter"} — Hamari Kamyabi Ki Kahani`}
             description={homeExtraData?.achievement_description || "Before creating a website we think by putting ourselves in customer’s shoes. Over 15 years of excellence delivering 2,000+ websites, managing 2,800+ domains, and serving 2,400+ clients across 70+ cities and 10+ countries."}
           center={true}
         />

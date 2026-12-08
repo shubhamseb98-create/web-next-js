@@ -22,9 +22,10 @@ import Hero from "src/components/features/webtycoons/sections/Hero";
 const ClientsSlider = dynamic(() => import("src/components/features/webtycoons/sections/ClientsSlider"));
 const StatsCounter = dynamic(() => import("src/components/features/webtycoons/sections/StatsCounter"));
 const GsapFeaturedProjects = dynamic(() => import("src/components/features/webtycoons/sections/GsapFeaturedProjects"));
-const WhyChooseUs = dynamic(() => import("src/components/features/webtycoons/sections/WhyChooseUs"));
+const FaqDoubtsSection = dynamic(() => import("src/components/features/webtycoons/sections/FaqDoubtsSection"));
 const TeamSection = dynamic(() => import("src/components/features/webtycoons/sections/TeamSection"));
 const TestimonialsSection = dynamic(() => import("src/components/features/webtycoons/sections/TestimonialsSection"));
+const InstagramFeedSection = dynamic(() => import("src/components/features/webtycoons/sections/InstagramFeedSection"));
 
 // ISR: rebuild at most every 5 minutes
 export const revalidate = 300;
@@ -162,8 +163,8 @@ export default async function WebTycoonsHomePage() {
         }} 
       />
 
-      {/* Why Choose Us - Client Component */}
-      <WhyChooseUs whyChooseData={serialize(whyChooses)} homeExtraData={serialize(homeExtra)} />
+      {/* Let's Clear Your Doubts - FAQ Section */}
+      <FaqDoubtsSection />
 
       {/* Team Section - Client Component for state */}
       <TeamSection teamData={serialize(teamMembers)} homeExtraData={serialize(homeExtra)} />
@@ -173,6 +174,9 @@ export default async function WebTycoonsHomePage() {
 
       {/* Latest Blog Posts - Server Component */}
       <LatestThinking blogsData={serialize(blogs)} homeExtraData={serialize(homeExtra)} />
+
+      {/* Instagram Auto-Fetch Feed */}
+      <InstagramFeedSection />
 
       {/* Call to Action - Server Component */}
       <CallToAction ctaData={serialize(cta)} settings={serialize(settings)} />

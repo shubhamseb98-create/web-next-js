@@ -7,7 +7,7 @@ import {
   ArrowRight, 
   CheckCircle2 
 } from 'lucide-react';
-import { FaLinkedinIn, FaStar } from 'react-icons/fa';
+import { FaLinkedinIn, FaYoutube, FaInstagram, FaStar } from 'react-icons/fa';
 import styles from '../../../../css/webtycoons/FounderSection.module.css';
 import { fadeUp, staggerContainer, viewportOptions } from '../animations/variants';
 
@@ -15,23 +15,25 @@ export default function FounderSection({ founderData }) {
   if (founderData?.isActive === false) return null;
 
   const eyebrow = founderData?.eyebrow || "FROM THE FOUNDER'S DESK";
-  const heading_start = founderData?.heading_start || "Architecting";
-  const heading_highlight = founderData?.heading_highlight || "Digital Dominance";
-  const heading_end = founderData?.heading_end || "& Engineering Real Value";
+  const heading_start = founderData?.heading_start || "16 Years of Digital Excellence";
+  const heading_highlight = founderData?.heading_highlight || "—";
+  const heading_end = founderData?.heading_end || "Aapke Business Growth Ka Bharosa";
   const name = founderData?.founder_name || founderData?.name?.replace(/<br\s*\/?>/gi, ' ') || 'Dheeraj Aggarwal';
-  const role = founderData?.founder_role || founderData?.role || 'Founder & CEO';
-  const quote_tag = founderData?.quote_tag || "OUR FOUNDATIONAL COMMITMENT";
-  const quote_text = founderData?.quote_text || "We didn't start WebTycoons to just build websites. We set out to give ambitious businesses complete code ownership, sub-second speed, and high-converting digital platforms engineered to dominate their industries.";
-  const bio = founderData?.bio_text || founderData?.bio || 'MBA in Marketing from Symbiosis Pune with over 18 years of expertise in digital marketing, SEO, and enterprise growth operations. Regular keynote speaker across national business forums. Since establishing WebTycoons in 2011, he has personally steered over 350+ enterprise digital projects, pioneering bespoke tech solutions that eliminate software bloat and maximize measurable client ROI.';
+  const role = founderData?.founder_role || founderData?.role || 'Founder, WebTycoons';
+  const quote_tag = founderData?.quote_tag || "16 YEARS OF DIGITAL EXCELLENCE";
+  const quote_text = founderData?.quote_text || "We didn't start WebTycoons to just build websites. We set out to give ambitious businesses and MSMEs complete ownership, sub-second speed, and high-converting digital platforms engineered to grow.";
+  const bio = founderData?.bio_text || founderData?.bio || '16 years of digital excellence in web engineering, SEO, Meta & Google Ads, and enterprise growth. Since establishing WebTycoons, Dheeraj Aggarwal has personally steered 1000+ MSMEs and businesses toward measurable digital ROI.';
   const primary_btn_text = founderData?.primary_btn_text || "Work With Our Team";
   const primary_btn_url = founderData?.primary_btn_url || "/contact";
   const linkedin = founderData?.linkedin_url || (founderData?.linkedin && founderData?.linkedin !== '#' ? founderData.linkedin : 'https://www.linkedin.com');
+  const youtube = founderData?.youtube_url || 'https://www.youtube.com';
+  const instagram = founderData?.instagram_url || 'https://www.instagram.com';
   const signature_text = founderData?.signature_text || "Dheeraj Aggarwal";
-  const signature_subtext = founderData?.signature_subtext || "Founder & CEO, WebTycoons";
+  const signature_subtext = founderData?.signature_subtext || "Founder, WebTycoons";
   const image = founderData?.image || founderData?.img || '/assets/img/team/sitara-removebg-preview.png';
   const alt = founderData?.alt || `${name} - ${role}`;
-  const badge_1_number = founderData?.badge_1_number !== undefined ? founderData.badge_1_number : "18+";
-  const badge_1_label = founderData?.badge_1_label !== undefined ? founderData.badge_1_label : "Years Industry Mastery";
+  const badge_1_number = founderData?.badge_1_number !== undefined ? founderData.badge_1_number : "16+";
+  const badge_1_label = founderData?.badge_1_label !== undefined ? founderData.badge_1_label : "Years of Digital Excellence";
   const badge_2_tag = founderData?.badge_2_tag !== undefined ? founderData.badge_2_tag : "PROVEN TRACK RECORD";
   const badge_2_number = founderData?.badge_2_number !== undefined ? founderData.badge_2_number : "350+";
   const badge_2_label = founderData?.badge_2_label !== undefined ? founderData.badge_2_label : "Delivered Worldwide";
@@ -120,27 +122,6 @@ export default function FounderSection({ founderData }) {
                   <span>{primary_btn_text}</span>
                   <ArrowRight size={15} className={styles.btnArrowIcon} />
                 </Link>
-
-                {linkedin && (
-                  <a 
-                    href={linkedin} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className={styles.linkedinBtn}
-                    aria-label={`Connect with ${name} on LinkedIn`}
-                  >
-                    <FaLinkedinIn size={13} />
-                    <span>Connect on LinkedIn</span>
-                  </a>
-                )}
-
-                {/* Digital Signature */}
-                {signature_text && (
-                  <div className={styles.signatureWrap}>
-                    <span className={styles.signatureScript}>{signature_text}</span>
-                    <span className={styles.signatureSubtext}>{signature_subtext}</span>
-                  </div>
-                )}
               </motion.div>
             </motion.div>
           </div>
@@ -178,6 +159,48 @@ export default function FounderSection({ founderData }) {
 
                   {/* Bottom Vignette Gradient */}
                   <div className={styles.imageBottomGradient} aria-hidden="true" />
+
+                  {/* Merged Founder Signature + Social Icons Overlay on Image */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '14px',
+                      right: '14px',
+                      bottom: '14px',
+                      zIndex: 4,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.75rem',
+                      padding: '0.7rem 0.95rem',
+                      borderRadius: '14px',
+                      background: 'rgba(6, 10, 7, 0.82)',
+                      backdropFilter: 'blur(12px)',
+                      border: '1px solid rgba(82, 164, 54, 0.45)',
+                    }}
+                  >
+                    <div>
+                      <div className={styles.signatureScript} style={{ fontSize: '1.25rem', lineHeight: 1.1 }}>
+                        {signature_text}
+                      </div>
+                      <div className={styles.signatureSubtext} style={{ fontSize: '0.68rem' }}>
+                        {signature_subtext}
+                      </div>
+                    </div>
+                    <div className="d-flex align-items-center gap-2">
+                      {linkedin && (
+                        <a href={linkedin} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="LinkedIn">
+                          <FaLinkedinIn size={13} />
+                        </a>
+                      )}
+                      <a href={youtube} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="YouTube">
+                        <FaYoutube size={14} />
+                      </a>
+                      <a href={instagram} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="Instagram">
+                        <FaInstagram size={14} />
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Floating Glassmorphic Badge 1: 18+ Years Mastery */}
@@ -230,34 +253,6 @@ export default function FounderSection({ founderData }) {
             </motion.div>
           </div>
         </div>
-
-        {/* ── Bottom Section: 4 Key Value Points / Pillars ── */}
-        {pointsList.length > 0 && (
-          <motion.div 
-            className={styles.pointsWrapper}
-            variants={staggerContainer(0.08, 0.05)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOptions}
-          >
-            <div className="row g-3 g-lg-4">
-              {pointsList.map((pt, idx) => (
-                <div key={idx} className={colClass}>
-                  <motion.div variants={fadeUp} className={styles.pointCard}>
-                    <div className={styles.pointHeader}>
-                      <span className={styles.pointNumber}>{pt.number}</span>
-                      <div className={styles.pointIconWrap}>
-                        <CheckCircle2 size={15} className={styles.pointIcon} />
-                      </div>
-                    </div>
-                    <h4 className={styles.pointTitle}>{pt.title}</h4>
-                    {pt.desc && <p className={styles.pointDesc}>{pt.desc}</p>}
-                  </motion.div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
       </div>
     </section>
   );

@@ -241,7 +241,7 @@ const GsapFeaturedProjects = ({ portfolioData, sectionData }) => {
           </span>
         </div>
         <h2 className="section-heading text-center mb-3" style={{ color: 'var(--clr-white)', marginTop: 0 }}>
-          {sectionData?.title ? `${sectionData.title} ${sectionData.titleHighlight || ''}`.trim() : 'Featured Projects'}
+          {sectionData?.title ? `${sectionData.title} ${sectionData.titleHighlight || ''}`.trim() : 'Featured Projects'} — Hamare Best Kaam
         </h2>
         <p className="section-description text-center" style={{ color: 'var(--clr-text-light)', fontSize: '1.1rem', lineHeight: '1.6', margin: '0 auto' }}>
           {sectionData?.intro || 'Explore a curated selection of our most recent and impactful work. Scroll down to experience our stacked GSAP presentation.'}

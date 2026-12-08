@@ -73,7 +73,7 @@ const LatestThinking = ({ blogsData, homeExtraData }) => {
               </span>
             </div>
             <h2 className={`section-heading mb-0 ${styles.sectionHeading}`} style={{ color: 'var(--clr-white)', marginTop: 0 }}>
-              {homeExtraData?.blog_title || 'Latest Thinking'}
+              {homeExtraData?.blog_title || 'Latest Thinking'} — Naye Ideas Aur Insights
             </h2>
           </div>
           <div className={styles.headerRight}>

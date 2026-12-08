@@ -75,8 +75,8 @@ export const DEFAULT_HEADER_ITEMS = [
     ]
   },
   {
-    name: 'Software Development',
-    path: '/services/software-development',
+    name: 'CRM',
+    path: '/services/crm',
     order: 2,
     tier: 'servicesNav',
     isActive: true,
@@ -95,9 +95,8 @@ export const DEFAULT_HEADER_ITEMS = [
     openInNewTab: false,
     isSpecialCta: false,
     subItems: [
-      { label: 'Facebook Promotion', path: '/services/facebook-promotion', order: 1, isActive: true, openInNewTab: false },
-      { label: 'Meta Ads & Campaign', path: '/services/meta-ads-campaign', order: 2, isActive: true, openInNewTab: false },
-      { label: 'Instagram Growth & Reels', path: '/services/instagram-growth', order: 3, isActive: true, openInNewTab: false },
+      { label: '2 Instagram Posts + Content Strategy', path: '/services/instagram-growth', order: 1, isActive: true, openInNewTab: false },
+      { label: '3 LinkedIn Blogs', path: '/services/social-media-marketing', order: 2, isActive: true, openInNewTab: false },
     ]
   },
   {
@@ -110,9 +109,10 @@ export const DEFAULT_HEADER_ITEMS = [
     openInNewTab: false,
     isSpecialCta: false,
     subItems: [
-      { label: 'Search Engine Optimization (SEO)', path: '/services/search-engine-optimization', order: 1, isActive: true, openInNewTab: false },
-      { label: 'Lead Generation Ads', path: '/services/lead-generation-ads', order: 2, isActive: true, openInNewTab: false },
-      { label: 'Banner Ads Design & Media', path: '/services/banner-ads', order: 3, isActive: true, openInNewTab: false },
+      { label: 'SEO (Search Engine Optimization)', path: '/services/search-engine-optimization', order: 1, isActive: true, openInNewTab: false },
+      { label: 'Lead Generation Ads (Verified & Filtered)', path: '/services/lead-generation-ads', order: 2, isActive: true, openInNewTab: false },
+      { label: 'Meta Ads + Google Ads Campaigns', path: '/services/meta-ads-campaign', order: 3, isActive: true, openInNewTab: false },
+      { label: 'AEO, GEO & LLM Optimization', path: '/services/digital-marketing', order: 4, isActive: true, openInNewTab: false },
     ]
   },
   {
@@ -155,7 +155,17 @@ export const DEFAULT_HEADER_ITEMS = [
       { label: 'AI Videos & Reels', path: '/services/ai-videos', order: 2, isActive: true, openInNewTab: false },
       { label: 'Web Security & SSL', path: '/services/web-security', order: 3, isActive: true, openInNewTab: false },
       { label: 'Podcast Production', path: '/services/podcast', order: 4, isActive: true, openInNewTab: false },
-      { label: 'Video Shoot & Production', path: '/services/video-shoot', order: 5, isActive: true, openInNewTab: false },
     ]
+  },
+  {
+    name: 'Influencer Visit',
+    path: '/influencer-visit',
+    order: 6,
+    tier: 'topNav',
+    isActive: true,
+    hasDropdown: false,
+    openInNewTab: false,
+    isSpecialCta: false,
+    subItems: []
   }
 ];

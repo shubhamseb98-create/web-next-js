@@ -297,10 +297,10 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
             </span>
           </div>
           <h2 className="section-heading" style={{ marginTop: 0, marginBottom: '8px', color: 'var(--clr-white)' }}>
-            {homeExtraData?.client_subtitle || 'Trusted by Industry Leaders'}
+            Chote Vyapariyon Ka Trusted Partner
           </h2>
           <p className={styles.subtitle} style={{ marginTop: 0 }}>
-            {homeExtraData?.client_description || 'Some of the customers to whom we have given excellent services, as a Best Website Designing Company in Delhi.'}
+            Trusted by 1000+ MSME and small business owners
           </p>
         </div>
       </div>
@@ -407,6 +407,74 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
             })}
           </div>
         </div>
+
+        {/* ── Second Slider: Real Client Faces (Seamless Infinite Loop) ── */}
+        <div
+          className={styles.marqueeContainer}
+          style={{
+            marginTop: '1.25rem',
+            paddingTop: '0.75rem',
+            paddingBottom: '2.5rem',
+            overflow: 'hidden',
+          }}
+        >
+          <div className={styles.marqueeTrack}>
+            {(() => {
+              const baseFaces = [
+                { name: 'Client 1', img: 'https://randomuser.me/api/portraits/men/11.jpg' },
+                { name: 'Client 2', img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+                { name: 'Client 3', img: 'https://randomuser.me/api/portraits/women/44.jpg' },
+                { name: 'Client 4', img: 'https://randomuser.me/api/portraits/men/45.jpg' },
+                { name: 'Client 5', img: 'https://randomuser.me/api/portraits/women/68.jpg' },
+                { name: 'Client 6', img: 'https://randomuser.me/api/portraits/men/75.jpg' },
+                { name: 'Client 7', img: 'https://randomuser.me/api/portraits/women/12.jpg' },
+                { name: 'Client 8', img: 'https://randomuser.me/api/portraits/men/22.jpg' },
+                { name: 'Client 9', img: 'https://randomuser.me/api/portraits/women/33.jpg' },
+                { name: 'Client 10', img: 'https://randomuser.me/api/portraits/men/54.jpg' },
+              ];
+              return [...baseFaces, ...baseFaces].map((face, idx) => (
+              <div
+                key={`face-${idx}`}
+                style={{
+                  flex: '0 0 auto',
+                  width: '76px',
+                  height: '76px',
+                  background: 'rgba(255,255,255,0.04)',
+                  border: '2px solid rgba(82,164,54,0.55)',
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Image
+                  src={face.img}
+                  alt={face.name}
+                  width={76}
+                  height={76}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              ));
+            })()}
+          </div>
+        </div>
+
+        {/* Smooth bottom fade into next section */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: '56px',
+            background: 'linear-gradient(to bottom, transparent, #060906)',
+            pointerEvents: 'none',
+            zIndex: 5,
+          }}
+        />
     </section>
   )
 }

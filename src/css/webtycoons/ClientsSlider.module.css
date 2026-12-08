@@ -3,10 +3,8 @@
   background-color: #091308;
   background-image:
     radial-gradient(ellipse 70% 45% at 50% 20%, rgba(82, 164, 54, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(46, 117, 28, 0.10) 0%, transparent 65%),
-    linear-gradient(180deg, #091308 0%, #0d1a0b 50%, #091308 100%);
+    linear-gradient(180deg, #091308 0%, #0d1a0b 50%, #060906 100%);
   border-top: 1px solid rgba(82, 164, 54, 0.14);
-  border-bottom: 1px solid rgba(82, 164, 54, 0.14);
   overflow: hidden;
   position: relative;
 }

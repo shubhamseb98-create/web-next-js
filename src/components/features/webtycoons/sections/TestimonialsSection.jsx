@@ -119,11 +119,11 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
         <div className={styles.header} ref={headerRef}>
           <div className="d-flex justify-content-center" style={{ marginBottom: '8px' }}>
             <span className="section-label" style={{ marginBottom: 0 }}>
-              {homeExtraData?.testimonial_label || 'TESTIMONIALS'}
+              {homeExtraData?.testimonial_label || 'VIDEO TESTIMONIALS'}
             </span>
           </div>
           <h2 className="section-heading text-center mb-3" style={{ color: 'var(--clr-white)', marginTop: 0 }}>
-            {homeExtraData?.testimonial_title ? `${homeExtraData.testimonial_title} ${homeExtraData.testimonial_subtitle || ''}`.trim() : 'What Our Partners Say'}
+            {homeExtraData?.testimonial_title ? `${homeExtraData.testimonial_title} ${homeExtraData.testimonial_subtitle || ''}`.trim() : 'What Our Partners Say'} — Clients Ki Asli Kahani
           </h2>
           <p className="section-description text-center" style={{ color: 'var(--clr-text-light)', fontSize: '1.1rem', lineHeight: '1.6', margin: '0 auto' }}>
             {homeExtraData?.testimonial_description || "Don't just take our word for it. Here is what industry leaders have to say about our premium engineering and design capabilities."}
@@ -189,12 +189,50 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
                 const quote = t.content || t.quote;
                 const role = t.role || (t.designation ? `${t.designation}${t.company ? `, ${t.company}` : ''}` : t.company);
                 const avatarSrc = t.avatar || '/assets/img/testimonials/vishesh-jindal.jpg';
+                const videoSrc = t.videoUrl || t.video || '';
+                const isYouTube = /youtube\.com|youtu\.be/i.test(videoSrc);
                 
                 return (
                   <SwiperSlide key={`${t._id || t.id || 'testi'}-${idx}`} className={styles.swiperSlide}>
                     <div className={styles.card}>
+                      <div style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: '12px', overflow: 'hidden', background: '#0b110a', marginBottom: '1rem', position: 'relative', border: '1px solid rgba(82, 164, 54, 0.28)' }}>
+                        {videoSrc ? (
+                          isYouTube ? (
+                            <iframe
+                              src={videoSrc.replace('watch?v=', 'embed/')}
+                              title={`${t.name} Video Testimonial`}
+                              style={{ width: '100%', height: '100%', border: 0 }}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          ) : (
+                            <video
+                              src={videoSrc}
+                              poster={avatarSrc}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            />
+                          )
+                        ) : (
+                          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                            <Image
+                              src={avatarSrc}
+                              alt={t.name || 'Video Testimonial'}
+                              fill
+                              style={{ objectFit: 'cover', opacity: 0.72 }}
+                            />
+                            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(6, 10, 7, 0.35)' }}>
+                              <span style={{ padding: '6px 14px', borderRadius: '9999px', background: 'rgba(82, 164, 54, 0.9)', color: '#060906', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                                ▶ VIDEO TESTIMONIAL
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                       <FaQuoteLeft className={styles.quoteIcon} />
-                      <p className={styles.quoteText}>"{quote}"</p>
+                      <p className={styles.quoteText}>&ldquo;{quote}&rdquo;</p>
                       
                       <div className={styles.clientInfo}>
                         <Image 

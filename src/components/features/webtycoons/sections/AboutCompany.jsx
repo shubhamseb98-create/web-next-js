@@ -18,11 +18,11 @@ const imageEntranceVariant = {
 };
 
 const AboutCompany = ({ aboutData }) => {
-  const badge = aboutData?.badge || aboutData?.subtitle || aboutData?.eyebrow || 'ABOUT US';
+  const badge = aboutData?.badge || aboutData?.subtitle || aboutData?.eyebrow || 'WHO WE ARE';
   const title_green = aboutData?.title_green;
   const title_white = aboutData?.title_white;
-  const title = aboutData?.title || '*Scale at Speed™* with WebTycoons';
-  const description = aboutData?.description || 'Our promise to help enterprises across industries transform at speed and bring agility, resilience, and efficiency to their businesses.';
+  const title = aboutData?.title || 'Chote Vyapariyon Ka Trusted Partner';
+  const description = aboutData?.description || 'Trusted by 1000+ MSME and small business owners across India. With 16+ years of digital excellence, our in-house Indian team builds high-converting websites, CRM systems, and performance marketing engines with complete transparency.';
   const image = aboutData?.image || '/assets/img/about-us-it-company.png';
   const alt = aboutData?.alt || 'WebTycoons IT Company';
 

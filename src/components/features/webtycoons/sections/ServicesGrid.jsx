@@ -15,42 +15,52 @@ const services = [
   {
     title: 'Website Designing',
     slug: 'website-designing',
-    description: 'Crafting visually stunning, user-centric interfaces that captivate your audience and reflect your brand identity.',
+    description: 'High-converting, responsive websites crafted for Indian MSMEs and growing brands.',
     icon: <FiMonitor />,
     image: './assets/img/homeservice/service2.svg',
-    bgColor: '#ffffff', // White
-    hoverTextColor: '#000000',
-    imageStyle: 'small', // Use for SVG illustrations
-  },
-  {
-    title: 'Domain & Hosting',
-    slug: 'domain',
-    description: 'Enterprise domain registration, NVMe cloud hosting, and secure business email solutions to establish your online authority.',
-    icon: <FiGlobe />,
-    image: './assets/img/homeservice/service5.svg',
-    bgColor: '#f4f4f5', // Light Gray
+    bgColor: '#ffffff',
     hoverTextColor: '#000000',
     imageStyle: 'small',
   },
   {
-    title: 'Digital Marketing Solution',
-    slug: 'digital-marketing-solution',
-    description: 'Comprehensive marketing campaigns spanning social media, content, and paid ads to grow your business.',
+    title: 'Lead Generation (Meta + Google Ads)',
+    slug: 'lead-generation-ads',
+    description: 'Verified, filtered leads via dedicated landing pages, Meta Ads, and Google Ads campaigns.',
     icon: <FiTrendingUp />,
     image: './assets/img/homeservice/service7.webp',
-    bgColor: 'linear-gradient(135deg, #1c1c1c, #333333, #4d4d4d)', // Charcoal Gradient
+    bgColor: 'linear-gradient(135deg, #1c1c1c, #333333, #4d4d4d)',
     hoverTextColor: '#ffffff',
     imageStyle: 'full',
   },
   {
-    title: 'Email Solution',
-    slug: 'email-solution',
-    description: 'Professional, secure, and scalable email hosting solutions tailored for seamless enterprise communication.',
-    icon: <FiMail />,
+    title: 'CRM (Customer Relationship Management)',
+    slug: 'crm',
+    description: 'Custom CRM workflows to track leads, automate follow-ups, and close more deals.',
+    icon: <FiCpu />,
+    image: './assets/img/homeservice/service5.svg',
+    bgColor: '#f4f4f5',
+    hoverTextColor: '#000000',
+    imageStyle: 'small',
+  },
+  {
+    title: 'AEO, GEO & LLM',
+    slug: 'digital-marketing',
+    description: 'Rank in AI answers, ChatGPT, Perplexity, and Google AI Overviews with AEO & GEO.',
+    icon: <FiSearch />,
     image: './assets/img/homeservice/service8.webp',
-    bgColor: '#ffffffff', // Deep Ocean Blue
+    bgColor: '#ffffffff',
     hoverTextColor: '#000000ff',
     imageStyle: 'full',
+  },
+  {
+    title: 'Logo, Brand Identity & Brochure',
+    slug: 'logo-brand-identity',
+    description: 'Memorable logos, complete brand identity kits, and print-ready corporate brochures.',
+    icon: <FiPenTool />,
+    image: './assets/img/homeservice/service2.svg',
+    bgColor: '#ffffff',
+    hoverTextColor: '#000000',
+    imageStyle: 'small',
   },
 ]
 
@@ -185,7 +195,7 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
               <div style={{ marginBottom: '8px' }}>
                 <span className="section-label" style={{ marginBottom: 0 }}>{subtitle}</span>
               </div>
-              <h2 className="section-heading mb-3" style={{ color: 'var(--clr-white)', marginTop: 0 }} dangerouslySetInnerHTML={{ __html: mainTitle }}>
+              <h2 className="section-heading mb-3" style={{ color: 'var(--clr-white)', marginTop: 0 }} dangerouslySetInnerHTML={{ __html: `${mainTitle} — Aapke Business Ke Liye` }}>
               </h2>
               <p className="section-description" style={{ color: 'var(--clr-text-light)', fontSize: '1.1rem', lineHeight: '1.6' }}>
                 {description}

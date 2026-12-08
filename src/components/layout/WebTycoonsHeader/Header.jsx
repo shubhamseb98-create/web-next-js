@@ -38,11 +38,13 @@ const formatInitialNav = (data) => {
   }
 
   return source
-    .filter((it) => it.isActive !== false)
+    .filter((it) => it.isActive !== false && !/video\s*shoot/i.test(it.name || it.title || ''))
     .map((it) => {
+      const rawName = it.name || it.title || '';
+      const normalizedName = /software/i.test(rawName) ? 'CRM' : rawName;
       const rawSub = it.subItems || it.children || [];
       const activeSubs = rawSub
-        .filter((sub) => sub.isActive !== false)
+        .filter((sub) => sub.isActive !== false && !/video\s*shoot/i.test(sub.label || sub.title || ''))
         .map((sub, sIdx) => ({
           _id: sub._id || sub.id || sIdx,
           label: sub.label || sub.title,
@@ -51,18 +53,18 @@ const formatInitialNav = (data) => {
           isActive: true,
         }));
 
-      let parentPath = it.path || it.slug || '#';
+      let parentPath = /software/i.test(rawName) ? '/services/crm' : (it.path || it.slug || '#');
       if (Boolean(it.hasDropdown) && activeSubs.length > 0) {
         if (parentPath === '/services' || parentPath === '#' || !parentPath) {
           parentPath = activeSubs[0].path;
         }
       }
 
-      const inferredTier = it.tier || (isCorporateNavName(it.name || it.title) ? 'topNav' : 'servicesNav');
+      const inferredTier = it.tier || (isCorporateNavName(normalizedName) ? 'topNav' : 'servicesNav');
 
       return {
-        id: it.id || it._id || it.title || it.name,
-        name: it.name || it.title,
+        id: it.id || it._id || normalizedName,
+        name: normalizedName,
         path: parentPath,
         order: it.order || it.id || 0,
         tier: inferredTier,
@@ -238,9 +240,15 @@ const Header = ({ initialNavData, initialGlobalSettings, initialHeaderConfig }) 
           <div className={`container-fluid-px h-100 d-flex align-items-center justify-content-between ${styles.topBarInner}`}>
             {/* Left: Contact Info */}
             <div className={styles.topBarContact}>
-              <a href="tel:+918527458950" className={styles.topContactItem} title="Call Us">
-                <FaPhoneAlt className={styles.topContactIcon} />
-                <span>(+91) - 8527458950</span>
+              <a href="tel:+918527458950" className={styles.topPhoneBig} title="Call Us">
+                <svg className={styles.indiaFlag} viewBox="0 0 36 24" aria-hidden="true">
+                  <rect width="36" height="8" fill="#FF9933" />
+                  <rect y="8" width="36" height="8" fill="#FFFFFF" />
+                  <rect y="16" width="36" height="8" fill="#138808" />
+                  <circle cx="18" cy="12" r="3.2" fill="none" stroke="#000080" strokeWidth="0.9" />
+                  <circle cx="18" cy="12" r="0.8" fill="#000080" />
+                </svg>
+                <span>+91 85274 58950</span>
               </a>
               <span className={styles.contactDivider}>•</span>
               <a href="mailto:info@thewebtycoons.com" className={styles.topContactItem} title="Email Us">

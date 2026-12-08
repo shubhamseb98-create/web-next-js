@@ -83,6 +83,26 @@ function RenderButtonIcon({ iconName, size = 18 }) {
 
 export default function FloatingContactButtons({ config, phoneNumber, socialLinks = [] }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showAutoTooltip, setShowAutoTooltip] = useState(true);
+
+  useEffect(() => {
+    let hideTimer = setTimeout(() => {
+      setShowAutoTooltip(false);
+    }, 5000);
+
+    const interval = setInterval(() => {
+      setShowAutoTooltip(true);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        setShowAutoTooltip(false);
+      }, 5000);
+    }, 10000);
+
+    return () => {
+      clearTimeout(hideTimer);
+      clearInterval(interval);
+    };
+  }, []);
 
   // Read config settings with graceful fallbacks
   const isEnabled = config?.isEnabled !== undefined ? config.isEnabled : true;
@@ -266,7 +286,8 @@ export default function FloatingContactButtons({ config, phoneNumber, socialLink
           transform: ${position === 'right' ? 'translateX(4px)' : 'translateX(-4px)'};
           box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
-        .floating-action-btn:hover .floating-tooltip {
+        .floating-action-btn:hover .floating-tooltip,
+        .floating-tooltip.floating-tooltip-visible {
           opacity: 1;
           transform: translateX(0);
         }
@@ -344,7 +365,15 @@ export default function FloatingContactButtons({ config, phoneNumber, socialLink
               aria-label={btn.tooltip || btn.label || "Quick Action"}
             >
               {showTooltips && btn.tooltip && (
-                <span className="floating-tooltip">{btn.tooltip}</span>
+                <span
+                  className={`floating-tooltip ${
+                    showAutoTooltip && (btn.type === 'call' || btn.type === 'whatsapp')
+                      ? 'floating-tooltip-visible'
+                      : ''
+                  }`}
+                >
+                  {btn.tooltip}
+                </span>
               )}
               <RenderButtonIcon iconName={btn.icon || btn.type} size={Math.round(buttonSize * 0.42)} />
             </motion.a>

@@ -569,7 +569,7 @@
 .mobileToggle {
   background: none;
   border: none;
-  color: #ffffff;
+  color: #111827;
   display: none;
   align-items: center;
   justify-content: center;
@@ -584,6 +584,10 @@
 @media (max-width: 1199px) {
   .mobileToggle {
     display: flex !important;
+    position: absolute !important;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
   }
 }
 

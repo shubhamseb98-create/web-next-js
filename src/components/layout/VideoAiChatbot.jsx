@@ -46,25 +46,24 @@ export default function VideoAiChatbot() {
       const utterance = new SpeechSynthesisUtterance(
         'Hello, I am Dheeraj Aggarwal from WebTycoons! How can I help you grow your business today?'
       );
-      utterance.lang = 'en-IN';
+      utterance.lang = 'en-US';
       utterance.rate = 1;
       utterance.pitch = 1;
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
-      window.removeEventListener('pointerdown', speakGreeting);
+      window.removeEventListener('click', speakGreeting);
+      window.removeEventListener('touchend', speakGreeting);
       window.removeEventListener('keydown', speakGreeting);
     };
 
-    // Try on load, and fallback to first user interaction if browser blocks autoplay
-    const timer = setTimeout(() => {
-      speakGreeting();
-    }, 1200);
-    window.addEventListener('pointerdown', speakGreeting, { once: true });
+    // Speak on first user gesture (click/touchend required for mobile Chrome & iOS Safari)
+    window.addEventListener('click', speakGreeting, { once: true });
+    window.addEventListener('touchend', speakGreeting, { once: true });
     window.addEventListener('keydown', speakGreeting, { once: true });
 
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener('pointerdown', speakGreeting);
+      window.removeEventListener('click', speakGreeting);
+      window.removeEventListener('touchend', speakGreeting);
       window.removeEventListener('keydown', speakGreeting);
     };
   }, []);
@@ -99,11 +98,11 @@ export default function VideoAiChatbot() {
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: '24px', left: '72px', zIndex: 10020 }}>
+    <div style={{ position: 'fixed', bottom: '16px', left: '12px', zIndex: 10020 }}>
       {open && (
         <div
           style={{
-            width: 'min(360px, calc(100vw - 40px))',
+            width: 'min(360px, calc(100vw - 24px))',
             maxHeight: 'calc(100vh - 140px)',
             display: 'flex',
             flexDirection: 'column',

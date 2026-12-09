@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connectDB } from "../../../lib/config";
 import Portfolio from "../../../models/Portfolio";
+import CallToAction from "src/components/features/webtycoons/sections/CallToAction";
 
 export const revalidate = 3600;
 
@@ -448,35 +449,8 @@ export default async function ProjectDetailPage({ params }) {
           </div>
         </section>
 
-        {/* REFINED BOTTOM CTA BANNER (Proportional & Elegant) */}
-        <section className="project-cta-banner-section fade-up">
-          <div className="container-fluid-px">
-            <div className="cta-banner-box">
-              <div className="cta-glow-effect" />
-              <div className="cta-content">
-                <span className="cta-eyebrow">READY TO SCALE YOUR BRAND?</span>
-                <h3 className="cta-headline">
-                  Let's Build Something <span className="accent-text">Extraordinary</span> Together.
-                </h3>
-                <p className="cta-description">
-                  Have an ambitious project in mind? We design and engineer high-performance web experiences tailored for your business growth.
-                </p>
-                <div className="cta-buttons-row">
-                  <Link href="/contact" className="cta-primary-btn">
-                    <span>Start Your Project</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </Link>
-                  <Link href="/services" className="cta-secondary-btn">
-                    Explore Services
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* REFINED BOTTOM CTA BANNER (Homepage CTA) */}
+        <CallToAction />
 
       </article>
 
@@ -1371,6 +1345,66 @@ export default async function ProjectDetailPage({ params }) {
           background: rgba(255, 255, 255, 0.08);
           border-color: rgba(255, 255, 255, 0.25);
           transform: translateY(-2px);
+        }
+
+        /* Light Theme Overrides for Project Detail Page */
+        article {
+          background: #f8faf8 !important;
+          color: #111827 !important;
+        }
+        article > section:first-of-type {
+          padding-top: 28px !important;
+        }
+        article :is(h1, h2, h3, h4, li, a, span:not(.cta-eyebrow):not(.accent-text)) {
+          color: #111827 !important;
+        }
+        article section#cta a:last-of-type {
+          color: #ffffff !important;
+        }
+        article :is(p) {
+          color: #4b5563 !important;
+        }
+        article :is(.kpi-card, .detail-card, .meta-card, .nav-project-card, .tech-badge-pill, .info-bento-card) {
+          background: #ffffff !important;
+          border-color: rgba(17, 24, 39, 0.1) !important;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+          padding: 10px 14px !important;
+          margin-bottom: 6px !important;
+        }
+        article :is(.browser-frame, .mockup-browser, .hero-browser-frame, .project-browser-frame) {
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+        }
+        article :is(.tech-pill, .tech-badge, .browse-all-btn) {
+          background: #f1f5f9 !important;
+          color: #111827 !important;
+          border: 1px solid rgba(17, 24, 39, 0.14) !important;
+        }
+        @media (max-width: 768px) {
+          article .project-nav-grid,
+          article .nav-projects-grid {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 6px !important;
+          }
+          article .nav-project-card {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            padding: 8px 8px !important;
+            gap: 6px !important;
+          }
+          article .nav-project-card img {
+            display: none !important;
+          }
+          article .browse-all-btn {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            padding: 8px 10px !important;
+            font-size: 11px !important;
+            white-space: nowrap !important;
+          }
         }
       `}} />
     </>

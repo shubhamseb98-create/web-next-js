@@ -251,6 +251,32 @@ const Header = ({ initialNavData, initialGlobalSettings, initialHeaderConfig }) 
               />
             </Link>
 
+            {/* Center: Inner Pages Quick Links (Desktop) */}
+            <nav className="d-none d-xl-flex align-items-center gap-4" aria-label="Primary Pages">
+              {[
+                { name: 'About', href: '/about' },
+                { name: 'Projects', href: '/projects' },
+                { name: 'Blog', href: '/blog' },
+                { name: 'Influencer Visit', href: '/influencer-visit' },
+                { name: 'Contact', href: '/contact' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  style={{
+                    fontSize: '0.84rem',
+                    fontWeight: 500,
+                    color: location === item.href ? '#52a436' : '#374151',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                    transition: 'color 0.2s ease',
+                  }}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+
             {/* Right: Circular India Flag + INDIA + Large Phone Number */}
             <a href="tel:+918527458950" className={styles.topPhoneBig} title="Call Us">
               <span className={styles.indiaFlagWrap}>
@@ -360,6 +386,15 @@ const Header = ({ initialNavData, initialGlobalSettings, initialHeaderConfig }) 
                   </Link>
                 )
               )}
+
+              {/* Mobile Logo (visible < 1200px) */}
+              <Link href="/" className="d-xl-none me-auto d-flex align-items-center" aria-label="WebTycoons Home">
+                <img
+                  src="/assets/img/logo-new.png"
+                  alt="WebTycoons Logo"
+                  style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
+                />
+              </Link>
 
               {/* Hamburger Button for Mobile / Tablet */}
               <button

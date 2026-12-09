@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { FiCalendar, FiCheckCircle, FiInstagram, FiSend } from 'react-icons/fi';
+import PageHeader from 'src/components/layout/PageHeader';
+import CallToAction from 'src/components/features/webtycoons/sections/CallToAction';
 
 export default function InfluencerVisitPage() {
   const [form, setForm] = useState({
@@ -44,26 +46,90 @@ export default function InfluencerVisitPage() {
   };
 
   return (
-    <main style={{ minHeight: '100vh', background: '#060906', paddingTop: '140px', paddingBottom: '80px', color: '#fff' }}>
-      <div className="container-fluid-px" style={{ maxWidth: '720px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
-          <span className="section-label">INFLUENCER COLLABORATION</span>
-          <h1 className="section-heading" style={{ color: '#fff', marginTop: '0.5rem' }}>
-            Schedule Your Studio Visit
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.98rem', marginTop: '0.6rem' }}>
-            Batayein aap kab aa sakte hain visit ke liye — book your podcast, reel shoot, or brand collaboration slot with WebTycoons.
-          </p>
-        </div>
+    <main style={{ minHeight: '100vh', background: '#f8faf8', color: '#111827' }}>
+      <PageHeader
+        title="Influencer & Studio Visit"
+        description="Book your podcast, reel shoot, or brand collaboration slot with WebTycoons."
+        breadcrumb={[
+          { name: 'Home', href: '/' },
+          { name: 'Influencer Visit' },
+        ]}
+      />
 
-        <div
-          style={{
-            background: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(82,164,54,0.35)',
-            borderRadius: '18px',
-            padding: '2rem',
-          }}
-        >
+      <section style={{ padding: '60px 0 80px', background: '#f8faf8' }}>
+        <div className="container-fluid-px" style={{ maxWidth: '1120px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="section-label">INFLUENCER COLLABORATION</span>
+            <h2 className="section-heading" style={{ color: '#111827', marginTop: '0.5rem' }}>
+              Schedule Your Studio Visit
+            </h2>
+            <p style={{ color: '#4b5563', fontSize: '0.98rem', marginTop: '0.6rem', maxWidth: '640px', marginInline: 'auto' }}>
+              Batayein aap kab aa sakte hain visit ke liye — book your podcast, reel shoot, or brand collaboration slot with WebTycoons.
+            </p>
+          </div>
+
+          <div className="row align-items-stretch g-4">
+            {/* Left Side: Studio Image */}
+            <div className="col-lg-5">
+              <div
+                style={{
+                  height: '100%',
+                  minHeight: '380px',
+                  borderRadius: '18px',
+                  overflow: 'hidden',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.06)',
+                  border: '1px solid rgba(17,24,39,0.08)',
+                }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+                  alt="Influencer & Podcast Studio"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+            </div>
+
+            {/* Right Side: Form */}
+            <div className="col-lg-7">
+              <div
+                className="influencer-form-card"
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid rgba(17,24,39,0.08)',
+                  borderRadius: '18px',
+                  padding: '2rem',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.05)',
+                  height: '100%',
+                }}
+              >
+                <style>{`
+                  .influencer-form-card label {
+                    color: #374151 !important;
+                    font-weight: 600 !important;
+                    font-size: 0.85rem !important;
+                    margin-bottom: 6px !important;
+                    display: block !important;
+                  }
+                  .influencer-form-card input,
+                  .influencer-form-card select,
+                  .influencer-form-card textarea {
+                    background: #f9fafb !important;
+                    border: 1px solid #d1d5db !important;
+                    color: #111827 !important;
+                    border-radius: 10px !important;
+                    padding: 10px 14px !important;
+                    font-size: 0.92rem !important;
+                    width: 100% !important;
+                    outline: none !important;
+                  }
+                  .influencer-form-card input:focus,
+                  .influencer-form-card select:focus,
+                  .influencer-form-card textarea:focus {
+                    border-color: #52a436 !important;
+                    box-shadow: 0 0 0 3px rgba(82, 164, 54, 0.14) !important;
+                    background: #ffffff !important;
+                  }
+                `}</style>
           {submitted ? (
             <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
               <FiCheckCircle size={44} style={{ color: '#6edb4a', margin: '0 auto 1rem' }} />
@@ -164,8 +230,13 @@ export default function InfluencerVisitPage() {
               </button>
             </form>
           )}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <CallToAction />
     </main>
   );
 }

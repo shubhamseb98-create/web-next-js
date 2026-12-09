@@ -36,35 +36,44 @@ export default function VideoAiChatbot() {
     }
   }, [messages, isTyping, open]);
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    if (sessionStorage.getItem('wt_dheeraj_greeted')) return;
+  const hasGreetedRef = useRef(false);
 
-    const speakGreeting = () => {
-      if (sessionStorage.getItem('wt_dheeraj_greeted')) return;
-      sessionStorage.setItem('wt_dheeraj_greeted', '1');
+  const speakGreeting = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (hasGreetedRef.current) return;
+    hasGreetedRef.current = true;
+    try {
+      window.speechSynthesis.resume();
       const utterance = new SpeechSynthesisUtterance(
         'Hello, I am Dheeraj Aggarwal from WebTycoons! How can I help you grow your business today?'
       );
-      utterance.lang = 'en-US';
       utterance.rate = 1;
       utterance.pitch = 1;
-      window.speechSynthesis.cancel();
+      utterance.volume = 1;
       window.speechSynthesis.speak(utterance);
-      window.removeEventListener('click', speakGreeting);
-      window.removeEventListener('touchend', speakGreeting);
-      window.removeEventListener('keydown', speakGreeting);
+    } catch {
+      // Ignore speech errors
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+    const handleFirstGesture = () => {
+      speakGreeting();
+      window.removeEventListener('click', handleFirstGesture);
+      window.removeEventListener('touchend', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
     };
 
-    // Speak on first user gesture (click/touchend required for mobile Chrome & iOS Safari)
-    window.addEventListener('click', speakGreeting, { once: true });
-    window.addEventListener('touchend', speakGreeting, { once: true });
-    window.addEventListener('keydown', speakGreeting, { once: true });
+    window.addEventListener('click', handleFirstGesture, { once: true });
+    window.addEventListener('touchend', handleFirstGesture, { once: true });
+    window.addEventListener('keydown', handleFirstGesture, { once: true });
 
     return () => {
-      window.removeEventListener('click', speakGreeting);
-      window.removeEventListener('touchend', speakGreeting);
-      window.removeEventListener('keydown', speakGreeting);
+      window.removeEventListener('click', handleFirstGesture);
+      window.removeEventListener('touchend', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
     };
   }, []);
 

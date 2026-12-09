@@ -8,6 +8,9 @@ Reply concisely in friendly Hindi-English (Hinglish) or English matching the use
 function getSmartFallbackReply(message = '') {
   const q = message.toLowerCase().trim();
 
+  if (/\b(who i am|who am i|know me|mera naam|main kaun)\b/.test(q)) {
+    return 'Aap hamare valued visitor hain! Main Dheeraj Aggarwal ka AI Assistant hoon — aap apna naam aur business batayein, main aapki website, ads ya CRM growth mein madad kar sakta hoon.';
+  }
   if (/\b(who are you|who you are|your name|what is your name|kaun ho|tum kaun)\b/.test(q)) {
     return 'Main WebTycoons ka AI Assistant hoon — founded by Dheeraj Aggarwal (16+ years of digital excellence). Hum 1000+ MSMEs aur businesses ko Website Designing, Meta/Google Ads, CRM, aur AEO/GEO ke through grow karne mein help karte hain!';
   }

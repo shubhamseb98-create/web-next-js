@@ -36,6 +36,39 @@ export default function VideoAiChatbot() {
     }
   }, [messages, isTyping, open]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (sessionStorage.getItem('wt_dheeraj_greeted')) return;
+
+    const speakGreeting = () => {
+      if (sessionStorage.getItem('wt_dheeraj_greeted')) return;
+      sessionStorage.setItem('wt_dheeraj_greeted', '1');
+      const utterance = new SpeechSynthesisUtterance(
+        'Hello, I am Dheeraj Aggarwal from WebTycoons! How can I help you grow your business today?'
+      );
+      utterance.lang = 'en-IN';
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      window.removeEventListener('pointerdown', speakGreeting);
+      window.removeEventListener('keydown', speakGreeting);
+    };
+
+    // Try on load, and fallback to first user interaction if browser blocks autoplay
+    const timer = setTimeout(() => {
+      speakGreeting();
+    }, 1200);
+    window.addEventListener('pointerdown', speakGreeting, { once: true });
+    window.addEventListener('keydown', speakGreeting, { once: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', speakGreeting);
+      window.removeEventListener('keydown', speakGreeting);
+    };
+  }, []);
+
   const sendMessage = async (text) => {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;

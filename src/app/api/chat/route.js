@@ -39,6 +39,25 @@ function getSmartFallbackReply(message = '') {
     return 'Aap seedhe Dheeraj sir ki team se +91 85274 58950 par call kar sakte hain ya info@thewebtycoons.com par email bhej sakte hain.';
   }
 
+  if (/\b(service|services|kya karte|what do you do|offer|help)\b/.test(q)) {
+    return 'Hum Website Designing, Lead Generation (Meta + Google Ads), CRM, AEO/GEO/LLM Optimization, Social Media, Logo & Brand Identity, Brochure, Domain & Hosting, aur AI Videos provide karte hain. Aapko kis service mein interest hai?';
+  }
+  if (/\b(portfolio|project|projects|work|client|clients|sample|example)\b/.test(q)) {
+    return 'Humne 1000+ MSMEs aur enterprises ke liye 2,000+ websites aur digital campaigns deliver kiye hain. Aap hamare /projects page par live previews dekh sakte hain!';
+  }
+  if (/\b(logo|brand|brochure|graphic|design|identity)\b/.test(q)) {
+    return 'Hum complete Logo & Brand Identity, Business Brochures, aur Marketing Collaterals design karte hain jo aapke brand ko premium look dete hain.';
+  }
+  if (/\b(domain|hosting|ssl|server|email)\b/.test(q)) {
+    return 'Hum fast cloud hosting, domain registration, SSL security, aur business email setup provide karte hain — 100% ownership aapke paas rehti hai.';
+  }
+  if (/\b(location|address|office|where|kaha|delhi|india)\b/.test(q)) {
+    return 'WebTycoons Delhi, India based digital agency hai, aur hum poore India aur globally (10+ countries) clients ko serve karte hain. Call: +91 85274 58950.';
+  }
+  if (/\b(thank|thanks|shukriya|dhanyawad|ok|okay|bye)\b/.test(q)) {
+    return 'Aapka swagat hai! Agar aur koi sawaal ho to kabhi bhi pooch sakte hain, ya +91 85274 58950 par call karein.';
+  }
+
   return 'Thanks for reaching out! WebTycoons (16+ years experience) Website Designing, Lead Generation Ads, CRM, aur AEO/GEO mein specialize karta hai. Aap kis service ke baare mein jaanna chahte hain, ya +91 85274 58950 par call karein.';
 }
 

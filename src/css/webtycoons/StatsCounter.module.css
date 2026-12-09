@@ -414,3 +414,8 @@
   color: #6edb4a;
   letter-spacing: 0.04em;
 }
+
+/* Lighter, softer shadow for light theme */
+.statCard {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}

@@ -414,3 +414,9 @@
   color: #fff;
   box-shadow: 0 0 15px rgba(82, 164, 54, 0.4);
 }
+
+/* Keep all 4 desktop slider cards bright & full-opacity */
+.mobileSwiper :global(.swiper-slide) {
+  opacity: 1 !important;
+  transform: none !important;
+}

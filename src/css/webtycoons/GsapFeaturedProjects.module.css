@@ -621,3 +621,58 @@
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
 }
+
+/* Light theme card override */
+.card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card h2,
+.card h3,
+.card h4 {
+  color: #111827 !important;
+}
+
+.card p {
+  color: #4b5563 !important;
+}
+
+.projectCard,
+.stackCard,
+.card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.projectCard h2,
+.projectCard h3,
+.projectCard h4,
+.stackCard h2,
+.stackCard h3,
+.stackCard h4 {
+  color: #111827 !important;
+}
+
+.projectCard p,
+.stackCard p {
+  color: #4b5563 !important;
+}
+
+.cardContent {
+  background: #ffffff !important;
+}
+
+.projectTitle {
+  color: #111827 !important;
+}
+
+.projectDesc {
+  color: #4b5563 !important;
+}
+
+.projectCard > div {
+  background: #ffffff !important;
+}

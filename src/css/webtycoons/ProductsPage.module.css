@@ -318,8 +318,8 @@
 }
 
 .compactCard {
-  background: #141813;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
   border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
@@ -327,12 +327,13 @@
   flex-direction: column;
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
 .compactCard:hover {
   transform: translateY(-6px);
   border-color: rgba(82, 164, 54, 0.55);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(82, 164, 54, 0.2);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
 }
 
 .compactImageWrapper {
@@ -815,8 +816,8 @@
   text-transform: uppercase;
   font-size: 0.8rem;
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.6);
-  background: rgba(0, 0, 0, 0.25);
+  color: #111827;
+  background: #f1f5f9;
 }
 
 .tableCustom th.colHighlight,

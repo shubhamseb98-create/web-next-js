@@ -29,6 +29,7 @@ const STATIC_SERVICES = [
   'domain',
   'hosting-solution',
   'email-solution',
+  'crm',
   'crm-solutions',
   'ai-videos',
   'web-security',
@@ -53,6 +54,12 @@ export async function generateStaticParams() {
 }
 
 const STATIC_SERVICE_DATA = {
+  'crm': {
+    title: 'CRM (Customer Relationship Management)',
+    shortDesc: 'Centralize leads, automate WhatsApp follow-ups, and close more deals with custom CRM workflows.',
+    description: 'Built for 1000+ Indian MSMEs and growing sales teams. Capture leads from your website, Meta Ads, and Google Ads into one clean pipeline with instant WhatsApp alerts and zero lead leakage.',
+    features: ['Centralized Lead Pipeline', 'Instant WhatsApp & Email Alerts', 'Meta & Google Ads Integration', 'Automated Follow-Up Reminders', 'Role-Based Team Access', 'Real-Time Sales Analytics', 'CSV/Excel Export Anytime', '100% Data Ownership'],
+  },
   'website-designing': {
     title: 'Website Designing',
     shortDesc: 'Crafting visually stunning, user-centric interfaces that captivate your audience, reflect brand authority, and maximize conversions.',

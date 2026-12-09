@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import PageHeader from "src/components/layout/PageHeader";
 import ContactModal from "../../layout/ContactModal/ContactModal";
+import CallToAction from "../webtycoons/sections/CallToAction";
 import styles from "src/css/webtycoons/ProductsPage.module.css";
 
 export default function CrmProductsShowcase({ products = [], categories = [] }) {
@@ -209,26 +210,7 @@ export default function CrmProductsShowcase({ products = [], categories = [] }) 
 
           {/* ─── 4. BOTTOM CALL TO ACTION ── */}
           <div className="mt-5 pt-3">
-            <div className={styles.ctaBox}>
-              <h3 style={{ color: "#ffffff", fontWeight: "800", fontSize: "clamp(1.5rem, 3vw, 2.2rem)", marginBottom: "12px" }}>
-                Need a Bespoke CRM Engineered for Your Team?
-              </h3>
-              <p style={{ color: "rgba(255, 255, 255, 0.75)", fontSize: "1rem", maxWidth: "680px", margin: "0 auto 28px auto", lineHeight: 1.6 }}>
-                Our senior software architects build enterprise CRM platforms tailored from the database up to mirror your unique sales processes, hierarchies, and security needs.
-              </p>
-              <div className="d-flex flex-wrap justify-content-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleOpenDemo("Bespoke Enterprise CRM")}
-                  className={styles.btnPrimary}
-                >
-                  Schedule an Architecture Demo →
-                </button>
-                <Link href="/contact" className={styles.btnSecondary}>
-                  Contact Engineering Team
-                </Link>
-              </div>
-            </div>
+            <CallToAction />
           </div>
         </div>
       </section>

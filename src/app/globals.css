@@ -1016,3 +1016,308 @@ input[type="file"]::-webkit-file-upload-button {
   color: var(--clr-primary-light, #6bc24b);
   gap: 10px;
 }
+
+
+/* ============================================================
+   GLOBAL LIGHT THEME OVERRIDE
+   ============================================================ */
+body {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+:root {
+  --clr-dark: #ffffff;
+  --clr-dark-2: #f8faf8;
+  --clr-dark-3: #f1f5f1;
+  --clr-dark-card: #ffffff;
+  --clr-text-light: #4b5563;
+  --clr-border-dark: rgba(0, 0, 0, 0.1);
+}
+
+/* Keep hero banner text crisp white over its dark media overlay */
+#hero,
+#hero h1,
+#hero p {
+  color: #ffffff !important;
+}
+
+/* Global light theme for all content sections & footer */
+body section:not(#hero):not(.page-header),
+footer {
+  background-color: #f8faf8 !important;
+  background-image: none !important;
+  color: #111827 !important;
+}
+
+body section:not(#hero):not(.page-header):not(#cta) .section-heading,
+body section:not(#hero):not(.page-header):not(#cta) h2,
+body section:not(#hero):not(.page-header):not(#cta) h3 {
+  color: #111827 !important;
+}
+
+body section:not(#hero):not(.page-header):not(#cta) .section-description,
+body section:not(#hero):not(.page-header):not(#cta) p {
+  color: #4b5563 !important;
+}
+
+/* Light theme inner cards, FAQs, and text contrast */
+body section:not(#hero):not(.page-header):not(#cta) :is(h1, h2, h3, h4, strong) {
+  color: #111827 !important;
+}
+
+/* Remove heavy bold weight from all headings */
+body :is(h1, h2, h3, h4, h5, h6, .section-heading, .page-header-title) {
+  font-weight: 500 !important;
+}
+
+/* Keep dark CTA banner text crisp white */
+body section#cta:not(#hero):not(.page-header) :is(h1, h2, h3, h4, strong) {
+  color: #ffffff !important;
+}
+body section#cta:not(#hero):not(.page-header) p {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Keep Bento blog card titles crisp white over dark image gradients */
+body section#blog:not(#hero):not(.page-header):not(#cta) a :is(h3, h4) {
+  color: #ffffff !important;
+}
+
+/* Keep dark-background Portfolio cards crisp white text */
+body section#portfolio :is(h1, h2, h3, h4, p, span:not(.section-label)) {
+  color: #ffffff !important;
+}
+
+/* FAQ titles dark & readable on light cards */
+#faq button,
+#faq button span {
+  color: #111827 !important;
+}
+
+#faq > div > div:last-child > div {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ClientsSlider: make white logos dark on light background */
+#clients img[alt*="Logo"],
+#clients img[class*="logo"] {
+  filter: brightness(0) !important;
+}
+
+/* Remove dark/green ambient glow overlays on light sections; use clean neutral gray */
+body section:not(#hero) [class*="ambientGlow"],
+body section:not(#hero) [class*="bgGlow"],
+body section:not(#hero) [class*="Glow"] {
+  display: none !important;
+}
+
+body section#team {
+  background-color: #f3f4f6 !important;
+}
+
+/* Light theme for Featured Projects (#portfolio) cards */
+body section#portfolio [class*="projectCard"],
+body section#portfolio [class*="card"] {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+body section#portfolio :is(h1, h2, h3, h4) {
+  color: #111827 !important;
+}
+
+body section#portfolio p {
+  color: #4b5563 !important;
+}
+
+body section#portfolio [class*="tag"],
+body section#portfolio [class*="tech"] {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Ensure GsapFeaturedProjects dark cards keep crisp white text */
+[class*="GsapFeaturedProjects_"] h2,
+[class*="GsapFeaturedProjects_"] h3,
+[class*="GsapFeaturedProjects_"] h4 {
+  color: #ffffff !important;
+}
+
+[class*="GsapFeaturedProjects_"] p {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* ── Complete Light Theme Fixes (Modal, Projects, Tech, Clients, Services) ── */
+
+/* 1. ContactModal (Let's Talk) light form */
+[class*="ContactModal_modalContent"],
+[class*="ContactModal_formSection"] {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+[class*="ContactModal_formSection"] :is(h2, h3, label, p) {
+  color: #111827 !important;
+}
+
+[class*="ContactModal_formSection"] :is(input, select, textarea) {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* 2. GsapFeaturedProjects light cards */
+[class*="GsapFeaturedProjects_projectCard"] {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+[class*="GsapFeaturedProjects_"] :is(h2, h3, h4) {
+  color: #111827 !important;
+}
+
+[class*="GsapFeaturedProjects_"] p {
+  color: #4b5563 !important;
+}
+
+[class*="GsapFeaturedProjects_"] [class*="techPill"],
+[class*="GsapFeaturedProjects_"] [class*="tag"] {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* 3. TechnologiesSection dark text on white cards */
+[class*="TechnologiesSection_"] :is(h3, h4, span, p, div) {
+  color: #111827 !important;
+}
+
+/* 4. ClientsSlider light edge gradients & dark logos */
+[class*="ClientsSlider_edgeGradientLeft"] {
+  background: linear-gradient(to right, #f8faf8 0%, transparent 100%) !important;
+}
+
+[class*="ClientsSlider_edgeGradientRight"] {
+  background: linear-gradient(to left, #f8faf8 0%, transparent 100%) !important;
+}
+
+[class*="ClientsSlider_logoItem"] img {
+  filter: brightness(0) !important;
+}
+
+/* 5. ServicesGrid lighter card shadow */
+[class*="ServicesGrid_card"] {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Force dark text inside white tech stack cards (preserve colorful SVG icons) */
+[class*="techCard"] :is(span, p, h3, h4, div):not(svg):not(svg *),
+[class*="techName"],
+[class*="techCategory"],
+[class*="techTitle"],
+[class*="techSub"] {
+  color: #111827 !important;
+}
+
+/* Make slider prev/next buttons & dots clearly visible on light theme */
+body section:not(#hero) [class*="controlBtn"] {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #111827 !important;
+}
+
+body section:not(#hero) [class*="controlBtn"]:hover {
+  background: #52a436 !important;
+  border-color: #52a436 !important;
+  color: #ffffff !important;
+}
+
+body section:not(#hero) [class*="dotBtn"]:not([class*="activeDot"]) {
+  background: #d1d5db !important;
+}
+
+/* Footer dark readable text on light background */
+footer a:not([class*="btn"]):not([class*="Btn"]),
+footer span:not([class*="btn"]):not([class*="Btn"]):not([class*="brandChar"]),
+footer p {
+  color: #1f2937 !important;
+}
+
+/* CallToAction secondary button visible on light background */
+[class*="CallToAction_btnSecondary"] {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Blog cards have dark image overlays — keep card titles crisp white */
+[class*="LatestThinking_card"] :is(h2, h3, h4, p) {
+  color: #ffffff !important;
+}
+
+/* Make footer WEBTYCOONS watermark pure black */
+footer [class*="watermark"],
+footer [class*="brandText"],
+footer [class*="bigLogo"] {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Pure black footer brandChar & prevent horizontal overflow on all viewports */
+footer [class*="brandChar"] {
+  color: #000000 !important;
+}
+
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+}
+
+body section {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+/* Eliminate horizontal scrollbar in responsive/DevTools viewports */
+html,
+body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+}
+
+header,
+header > div {
+  max-width: 100vw !important;
+}
+
+footer span[class*="brandChar"] {
+  color: #000000 !important;
+}
+
+/* Keep CallToAction (#cta) dark card text crisp white */
+body section#cta h2 {
+  color: #ffffff !important;
+}
+
+body section#cta p {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Keep Bento Blog Grid (#blog) card titles crisp white */
+body section#blog h3 {
+  color: #ffffff !important;
+}
+
+body section#blog h2 {
+  color: #111827 !important;
+}
+
+body section#blog p {
+  color: #4b5563 !important;
+}

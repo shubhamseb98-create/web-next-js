@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: 124px;
+  padding-top: 3.5rem;
   padding-bottom: clamp(3.5rem, 7vh, 5rem);
   z-index: 2;
 }
@@ -465,7 +465,7 @@
 /* ── Laptop Height Adjustments (1366x768) ── */
 @media (max-height: 760px) and (min-width: 1200px) {
   .hero {
-    padding-top: 124px;
+    padding-top: 3rem;
     padding-bottom: clamp(3.5rem, 8vh, 5rem);
   }
   .heroTitle {

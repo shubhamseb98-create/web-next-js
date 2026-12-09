@@ -235,66 +235,11 @@ const Header = ({ initialNavData, initialGlobalSettings, initialHeaderConfig }) 
       ════════════════════════════════════════════ */}
       <header className={`${styles.header} ${isScrolled ? styles.headerScrolled : ''}`}>
         
-        {/* ── Tier 1: Top Utility & Corporate Bar (Desktop Only) ── */}
-        <div className={`${styles.topUtilityBar} ${isScrolled ? styles.topUtilityBarHidden : ''}`}>
+        {/* ── Tier 1: Top Brand + India Flag + Large Phone Bar (Clark Style) ── */}
+        <div className={styles.topUtilityBar}>
           <div className={`container-fluid-px h-100 d-flex align-items-center justify-content-between ${styles.topBarInner}`}>
-            {/* Left: Contact Info */}
-            <div className={styles.topBarContact}>
-              <a href="tel:+918527458950" className={styles.topPhoneBig} title="Call Us">
-                <svg className={styles.indiaFlag} viewBox="0 0 36 24" aria-hidden="true">
-                  <rect width="36" height="8" fill="#FF9933" />
-                  <rect y="8" width="36" height="8" fill="#FFFFFF" />
-                  <rect y="16" width="36" height="8" fill="#138808" />
-                  <circle cx="18" cy="12" r="3.2" fill="none" stroke="#000080" strokeWidth="0.9" />
-                  <circle cx="18" cy="12" r="0.8" fill="#000080" />
-                </svg>
-                <span>+91 85274 58950</span>
-              </a>
-              <span className={styles.contactDivider}>•</span>
-              <a href="mailto:info@thewebtycoons.com" className={styles.topContactItem} title="Email Us">
-                <FaEnvelope className={styles.topContactIcon} />
-                <span>info@thewebtycoons.com</span>
-              </a>
-            </div>
-
-            {/* Right: Corporate Links */}
-            <nav className={styles.topCorporateNav} aria-label="Corporate Links">
-              {topLinks.map((link) => (
-                link.isSpecialCta && link.ctaAction === 'modal' ? (
-                  <button
-                    key={link.id || link.name}
-                    type="button"
-                    onClick={() => setIsContactModalOpen(true)}
-                    className={styles.topCorporateLink}
-                  >
-                    {link.name}
-                  </button>
-                ) : (
-                  <Link
-                    key={link.id || link.name}
-                    href={link.path}
-                    target={link.openInNewTab ? '_blank' : undefined}
-                    rel={link.openInNewTab ? 'noopener noreferrer' : undefined}
-                    className={`${styles.topCorporateLink} ${location === link.path ? styles.activeTopLink : ''}`}
-                  >
-                    {link.name}
-                  </Link>
-                )
-              ))}
-            </nav>
-          </div>
-        </div>
-
-        {/* ── Tier 2: Main Services Navbar + Logo + CTA ── */}
-        <div className={styles.mainServicesBar}>
-          <div className={`container-fluid-px h-100 d-flex align-items-center justify-content-between ${styles.headerInner}`}>
-            
-            {/* WebTycoons Logo */}
-            <Link
-              href="/"
-              className={styles.logoLink}
-              aria-label="WebTycoons Home"
-            >
+            {/* Left: Brand Logo */}
+            <Link href="/" className={styles.logoLink} aria-label="WebTycoons Home">
               <Image
                 src="/assets/img/logo-new.png"
                 alt="WebTycoons Logo"
@@ -306,6 +251,32 @@ const Header = ({ initialNavData, initialGlobalSettings, initialHeaderConfig }) 
               />
             </Link>
 
+            {/* Right: Circular India Flag + INDIA + Large Phone Number */}
+            <a href="tel:+918527458950" className={styles.topPhoneBig} title="Call Us">
+              <span className={styles.indiaFlagWrap}>
+                <svg className={styles.indiaFlagCircle} viewBox="0 0 36 36" aria-hidden="true">
+                  <clipPath id="indiaCircleClip">
+                    <circle cx="18" cy="18" r="17" />
+                  </clipPath>
+                  <g clipPath="url(#indiaCircleClip)">
+                    <rect y="0" width="36" height="12" fill="#FF9933" />
+                    <rect y="12" width="36" height="12" fill="#FFFFFF" />
+                    <rect y="24" width="36" height="12" fill="#138808" />
+                    <circle cx="18" cy="18" r="4.2" fill="none" stroke="#000080" strokeWidth="1.1" />
+                    <circle cx="18" cy="18" r="1" fill="#000080" />
+                  </g>
+                </svg>
+                <span className={styles.indiaText}>INDIA</span>
+              </span>
+              <FaPhoneAlt className={styles.topPhoneIcon} />
+              <span className={styles.topPhoneNumber}>8527458950</span>
+            </a>
+          </div>
+        </div>
+
+        {/* ── Tier 2: Main Services Navbar + CTA ── */}
+        <div className={styles.mainServicesBar}>
+          <div className={`container-fluid-px h-100 d-flex align-items-center justify-content-between ${styles.headerInner}`}>
             {/* Desktop Services Navigation Bar */}
             <nav className={`align-items-center mx-auto ${styles.desktopNav}`} aria-label="Services Navigation">
               {serviceLinks.map((link) => {

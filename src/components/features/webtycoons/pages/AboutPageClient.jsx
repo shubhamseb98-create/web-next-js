@@ -16,6 +16,7 @@ import {
 import { ArrowUpRight } from 'lucide-react'
 import styles from '../../../../css/webtycoons/AboutPage.module.css'
 import TeamSection from '../sections/TeamSection'
+import CallToAction from '../sections/CallToAction'
 import FounderSection from '../sections/FounderSection'
 import PageHeader from 'src/components/layout/PageHeader'
 
@@ -582,18 +583,7 @@ export default function AboutPageClient({ data = {}, teamData = [], founderData 
       {teamData && teamData.length > 0 && <TeamSection teamData={teamData} />}
 
       {/* ── CTA ── */}
-      <section className={`py-100 ${styles.ctaSection}`}>
-        <div className="container-fluid-px text-center">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h2 className={styles.ctaTitle} dangerouslySetInnerHTML={{ __html: (data?.ctaTitle || 'Ready to Build Something Extraordinary?').replace('Extraordinary?', `<span class="${styles.accent}">Extraordinary?</span>`) }} />
-            <p className={styles.ctaDesc}>{data?.ctaDescription}</p>
-            <div className={styles.ctaBtns}>
-              <Link href="/contact" className="btnPrimary">Start a Project &rarr;</Link>
-              <Link href="/services" className={styles.ctaBtnOutline}>Explore Services</Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <CallToAction />
     </main>
   )
 }

@@ -281,13 +281,13 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1.5rem;
   margin-inline: auto 1.25rem;
 }
 
 @media (min-width: 1400px) {
   .desktopNav {
-    gap: 1.15rem;
+    gap: 2rem;
     margin-inline: auto 1.75rem;
   }
 }
@@ -295,7 +295,7 @@
 /* Compact scaling for 1200px - 1399px so desktop nav comfortably fits */
 @media (min-width: 1200px) and (max-width: 1399px) {
   .desktopNav {
-    gap: 0.42rem;
+    gap: 1rem;
     margin-inline: auto 0.65rem;
   }
 }
@@ -1056,4 +1056,98 @@
   .drawerFooter {
     padding-inline: 1.25rem;
   }
+}
+
+
+/* ── Clark-Style White Header & Large Phone Override ── */
+.topUtilityBar {
+  height: 64px !important;
+  max-height: 64px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.topPhoneBig {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.7rem !important;
+  text-decoration: none !important;
+}
+
+.indiaFlagWrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.indiaFlagCircle {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.indiaText {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.topPhoneIcon {
+  color: #15803d;
+  font-size: 1.05rem;
+}
+
+.topPhoneNumber {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #7f1d1d;
+  letter-spacing: 0.02em;
+}
+
+.mainServicesBar {
+  height: 54px !important;
+  background: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  backdrop-filter: none !important;
+}
+
+.navLink {
+  color: #1f2937 !important;
+  font-weight: 500 !important;
+}
+
+.navLink:hover,
+.activeNavLink {
+  color: #15803d !important;
+}
+
+@keyframes phoneBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.topPhoneNumber {
+  animation: phoneBlink 1.4s ease-in-out infinite;
+}
+
+/* Non-sticky header: scrolls naturally with the page */
+.header {
+  position: relative !important;
+}
+
+/* Keep ONLY mainServicesBar sticky at top:0 when scrolled */
+.headerScrolled .mainServicesBar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
 }

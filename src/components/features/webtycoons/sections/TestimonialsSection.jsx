@@ -134,15 +134,11 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
         <div className={styles.carouselContainer} ref={carouselRef}>
           {isMounted ? (
             <Swiper
-              modules={[Navigation, EffectCoverflow, Autoplay]}
-              effect="coverflow"
+              modules={[Navigation, Autoplay]}
               grabCursor={true}
-              centeredSlides={true}
               loop={true}
-              loopedSlides={4}
-              loopPreventsSliding={false}
-              watchSlidesProgress={true}
-              slidesPerView="auto"
+              spaceBetween={20}
+              slidesPerView={1.2}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper
               }}
@@ -150,26 +146,9 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
                 setActiveIndex(swiper.realIndex ?? 0)
               }}
               breakpoints={{
-                320: {
-                  spaceBetween: 16,
-                  coverflowEffect: {
-                    rotate: 0,
-                    stretch: 0,
-                    depth: 0,
-                    modifier: 1,
-                    slideShadows: false,
-                  }
-                },
-                768: {
-                  spaceBetween: 24,
-                  coverflowEffect: {
-                    rotate: 15,
-                    stretch: 0,
-                    depth: 220,
-                    modifier: 1.3,
-                    slideShadows: false,
-                  }
-                }
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                992: { slidesPerView: 3, spaceBetween: 22 },
+                1200: { slidesPerView: 4, spaceBetween: 24 },
               }}
               autoplay={{
                 delay: 4000,
@@ -186,67 +165,111 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
               className={styles.swiperWrapper}
             >
               {displayData.map((t, idx) => {
-                const quote = t.content || t.quote;
+                const quote = t.content || t.quote || 'WebTycoons helped us scale our business online with fast delivery and measurable ROI.';
                 const role = t.role || (t.designation ? `${t.designation}${t.company ? `, ${t.company}` : ''}` : t.company);
-                const avatarSrc = t.avatar || '/assets/img/testimonials/vishesh-jindal.jpg';
-                const videoSrc = t.videoUrl || t.video || '';
+                const dummyAvatars = [
+                  'https://randomuser.me/api/portraits/men/32.jpg',
+                  'https://randomuser.me/api/portraits/women/44.jpg',
+                  'https://randomuser.me/api/portraits/men/45.jpg',
+                  'https://randomuser.me/api/portraits/women/68.jpg',
+                ];
+                const avatarSrc = (t.avatar && !/rajeev-tyagi/i.test(t.avatar)) ? t.avatar : dummyAvatars[idx % dummyAvatars.length];
+                const fallbackVideos = ['/assets/img/v1.mp4', '/assets/img/v2.mp4', '/assets/img/v3.mp4'];
+                const videoSrc = t.videoUrl || t.video || fallbackVideos[idx % fallbackVideos.length];
                 const isYouTube = /youtube\.com|youtu\.be/i.test(videoSrc);
                 
                 return (
-                  <SwiperSlide key={`${t._id || t.id || 'testi'}-${idx}`} className={styles.swiperSlide}>
-                    <div className={styles.card}>
-                      <div style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: '12px', overflow: 'hidden', background: '#0b110a', marginBottom: '1rem', position: 'relative', border: '1px solid rgba(82, 164, 54, 0.28)' }}>
-                        {videoSrc ? (
-                          isYouTube ? (
-                            <iframe
-                              src={videoSrc.replace('watch?v=', 'embed/')}
-                              title={`${t.name} Video Testimonial`}
-                              style={{ width: '100%', height: '100%', border: 0 }}
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
-                          ) : (
-                            <video
-                              src={videoSrc}
-                              poster={avatarSrc}
-                              controls
-                              playsInline
-                              preload="metadata"
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            />
-                          )
-                        ) : (
-                          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                            <Image
-                              src={avatarSrc}
-                              alt={t.name || 'Video Testimonial'}
-                              fill
-                              style={{ objectFit: 'cover', opacity: 0.72 }}
-                            />
-                            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(6, 10, 7, 0.35)' }}>
-                              <span style={{ padding: '6px 14px', borderRadius: '9999px', background: 'rgba(82, 164, 54, 0.9)', color: '#060906', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
-                                ▶ VIDEO TESTIMONIAL
-                              </span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      <FaQuoteLeft className={styles.quoteIcon} />
-                      <p className={styles.quoteText}>&ldquo;{quote}&rdquo;</p>
-                      
-                      <div className={styles.clientInfo}>
-                        <Image 
-                          src={avatarSrc} 
-                          alt={t.name || 'Client'} 
-                          width={60} 
-                          height={60} 
-                          style={{ objectFit: 'cover', borderRadius: '50%' }} 
-                          className={styles.clientAvatar} 
+                  <SwiperSlide key={`${t._id || t.id || 'testi'}-${idx}`}>
+                    <div
+                      style={{
+                        position: 'relative',
+                        width: '100%',
+                        height: '410px',
+                        borderRadius: '22px',
+                        overflow: 'hidden',
+                        background: '#0b110a',
+                        boxShadow: '0 14px 36px rgba(0, 0, 0, 0.14)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={(e) => {
+                        const vid = e.currentTarget.querySelector('video');
+                        if (!vid) return;
+                        if (vid.paused) {
+                          vid.play().catch(() => {});
+                        } else {
+                          vid.pause();
+                        }
+                      }}
+                    >
+                      {isYouTube ? (
+                        <iframe
+                          src={videoSrc.replace('watch?v=', 'embed/')}
+                          title={`${t.name} Video Testimonial`}
+                          style={{ width: '100%', height: '100%', border: 0 }}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
                         />
-                        <div className={styles.clientDetails}>
-                          <span className={styles.clientName}>{t.name}</span>
-                          <span className={styles.clientRole}>{role}</span>
+                      ) : (
+                        <video
+                          src={`${videoSrc}#t=0.5`}
+                          playsInline
+                          loop
+                          preload="metadata"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      )}
+
+                      {/* Bottom subtle dark gradient for readable name & role */}
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background:
+                            'linear-gradient(180deg, transparent 58%, rgba(6,10,7,0.86) 100%)',
+                          pointerEvents: 'none',
+                        }}
+                      />
+
+                      {!isYouTube && (
+                        <div
+                          aria-hidden="true"
+                          style={{
+                            position: 'absolute',
+                            top: '50%',
+                            left: '50%',
+                            transform: 'translate(-50%, -50%)',
+                            width: '54px',
+                            height: '54px',
+                            borderRadius: '50%',
+                            background: 'rgba(255, 255, 255, 0.32)',
+                            backdropFilter: 'blur(10px)',
+                            WebkitBackdropFilter: 'blur(10px)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: '#ffffff',
+                            fontSize: '1.05rem',
+                            paddingLeft: '3px',
+                            pointerEvents: 'none',
+                          }}
+                        >
+                          ▶
                         </div>
+                      )}
+
+                      {/* Bottom Client Name + Role inside card */}
+                      <div
+                        style={{
+                          position: 'absolute',
+                          left: '1.15rem',
+                          right: '1.15rem',
+                          bottom: '1.15rem',
+                          pointerEvents: 'none',
+                        }}
+                      >
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#ffffff' }}>{t.name}</div>
+                        <div style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.78)' }}>{role}</div>
                       </div>
                     </div>
                   </SwiperSlide>

@@ -5,7 +5,8 @@
     radial-gradient(ellipse 70% 45% at 50% 20%, rgba(82, 164, 54, 0.12) 0%, transparent 65%),
     linear-gradient(180deg, #091308 0%, #0d1a0b 50%, #060906 100%);
   border-top: 1px solid rgba(82, 164, 54, 0.14);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   position: relative;
 }
 
@@ -484,4 +485,46 @@
   .tooltipImageContainer {
     height: 140px;
   }
+}
+
+
+
+
+/* Light theme edge gradients & dark logos */
+.edgeGradientLeft {
+  background: linear-gradient(to right, #f8faf8 0%, transparent 100%) !important;
+}
+
+.edgeGradientRight {
+  background: linear-gradient(to left, #f8faf8 0%, transparent 100%) !important;
+}
+
+.marqueeTrack a img {
+  filter: brightness(0) !important;
+}
+
+.marqueeTrack .tooltipImageContainer img,
+.tooltipWrapper a img {
+  filter: none !important;
+}
+
+/* Light theme hover preview card */
+.tooltipCard {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
+
+.tooltipHeader {
+  background: #f3f4f6 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.domainText,
+.clientTitle {
+  color: #111827 !important;
+}
+
+.clientCat {
+  color: #15803d !important;
 }

@@ -416,9 +416,11 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
             paddingTop: '0.75rem',
             paddingBottom: '2.5rem',
             overflow: 'hidden',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 3%, black 18%, black 82%, transparent 97%, transparent 100%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, transparent 3%, black 18%, black 82%, transparent 97%, transparent 100%)',
           }}
         >
-          <div className={styles.marqueeTrack}>
+          <div className={styles.marqueeTrack} style={{ animationDirection: 'reverse', animationDuration: '24s' }}>
             {(() => {
               const baseFaces = [
                 { name: 'Client 1', img: 'https://randomuser.me/api/portraits/men/11.jpg' },
@@ -470,7 +472,7 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
             right: 0,
             bottom: 0,
             height: '56px',
-            background: 'linear-gradient(to bottom, transparent, #060906)',
+            background: 'linear-gradient(to bottom, transparent, #f8faf8)',
             pointerEvents: 'none',
             zIndex: 5,
           }}

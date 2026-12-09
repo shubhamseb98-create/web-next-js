@@ -230,3 +230,8 @@
   text-overflow: ellipsis;
   overflow: hidden;
 }
+
+/* Light theme text on white tech cards (preserve colorful SVG icons) */
+.section :is(h2, h3, h4, span:not(.section-label), p, div):not(svg):not(svg *) {
+  color: #111827 !important;
+}

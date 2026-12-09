@@ -25,7 +25,6 @@ const GsapFeaturedProjects = dynamic(() => import("src/components/features/webty
 const FaqDoubtsSection = dynamic(() => import("src/components/features/webtycoons/sections/FaqDoubtsSection"));
 const TeamSection = dynamic(() => import("src/components/features/webtycoons/sections/TeamSection"));
 const TestimonialsSection = dynamic(() => import("src/components/features/webtycoons/sections/TestimonialsSection"));
-const InstagramFeedSection = dynamic(() => import("src/components/features/webtycoons/sections/InstagramFeedSection"));
 
 // ISR: rebuild at most every 5 minutes
 export const revalidate = 300;
@@ -174,9 +173,6 @@ export default async function WebTycoonsHomePage() {
 
       {/* Latest Blog Posts - Server Component */}
       <LatestThinking blogsData={serialize(blogs)} homeExtraData={serialize(homeExtra)} />
-
-      {/* Instagram Auto-Fetch Feed */}
-      <InstagramFeedSection />
 
       {/* Call to Action - Server Component */}
       <CallToAction ctaData={serialize(cta)} settings={serialize(settings)} />

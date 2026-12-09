@@ -88,7 +88,7 @@ export default function VideoAiChatbot() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #6edb4a', flexShrink: 0 }}>
                 <Image
-                  src="/assets/img/team/sitara-removebg-preview.png"
+                  src="/images/ai-avatar.png"
                   alt="Dheeraj Sir AI Video Chat"
                   width={40}
                   height={40}
@@ -125,7 +125,7 @@ export default function VideoAiChatbot() {
                 {m.from === 'bot' ? (
                   <div style={{ width: '28px', height: '28px', borderRadius: '50%', overflow: 'hidden', border: '1.5px solid #6edb4a', flexShrink: 0 }}>
                     <Image
-                      src="/assets/img/team/sitara-removebg-preview.png"
+                      src="/images/ai-avatar.png"
                       alt="Dheeraj Sir"
                       width={28}
                       height={28}
@@ -237,27 +237,25 @@ export default function VideoAiChatbot() {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '0.55rem',
-          padding: '0.45rem 0.95rem 0.45rem 0.45rem',
-          borderRadius: '9999px',
-          background: 'rgba(10, 16, 11, 0.92)',
-          border: '1.5px solid #6edb4a',
-          color: '#fff',
-          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+          justifyContent: 'center',
+          width: '90px',
+          height: '90px',
+          padding: 0,
+          borderRadius: 0,
+          background: 'transparent',
+          border: 'none',
+          boxShadow: 'none',
+          overflow: 'visible',
           cursor: 'pointer',
         }}
       >
-        <div style={{ width: '34px', height: '34px', borderRadius: '50%', overflow: 'hidden', border: '1.5px solid #6edb4a' }}>
-          <Image
-            src="/assets/img/team/sitara-removebg-preview.png"
-            alt="Dheeraj Sir"
-            width={34}
-            height={34}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        </div>
-        <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>AI Video Chat</span>
-        <FiMessageSquare size={14} style={{ color: '#6edb4a' }} />
+        <Image
+          src="/images/ai-avatar.png"
+          alt="Dheeraj Sir"
+          width={90}
+          height={90}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply' }}
+        />
       </button>
     </div>
   );

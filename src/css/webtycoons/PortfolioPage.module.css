@@ -19,7 +19,7 @@
   text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 700;
-  color: var(--clr-text-light, #a0a0a0);
+  color: #111827 !important;
   margin-bottom: 1rem;
 }
 
@@ -84,7 +84,7 @@
 
 .breadcrumb {
   font-size: 0.85rem;
-  color: var(--clr-text-light, #a0a0a0);
+  color: #111827 !important;
   margin-bottom: 1rem;
   font-weight: 500;
   display: flex;
@@ -103,7 +103,7 @@
 }
 
 .breadcrumb span {
-  color: var(--clr-text-light, #a0a0a0);
+  color: #111827 !important;
 }
 
 .heroTitle {
@@ -171,21 +171,21 @@
 
 /* ── New Project Card Styles ── */
 .projectCard {
-  background: #141615;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
   border-radius: 18px;
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
 .projectCard:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  border-color: rgba(82, 164, 54, 0.4);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
 }
 
 .cardTop {
@@ -227,6 +227,7 @@
   line-height: 1.2;
   text-align: center;
   flex-shrink: 0;
+  color: #ffffff !important;
 }
 
 .projectImageWrapper {
@@ -249,21 +250,21 @@
   height: 100%;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  background: #0f1410;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
   display: flex;
   flex-direction: column;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 }
 
 .browserHeaderBar {
-  background: rgba(18, 22, 19, 0.95);
+  background: #f8faf8;
   padding: 8px 12px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
   flex-shrink: 0;
   z-index: 5;
 }
@@ -289,8 +290,8 @@
 .browserUrlBar {
   flex: 1;
   min-width: 0;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 24, 39, 0.05);
+  border: 1px solid rgba(17, 24, 39, 0.08);
   border-radius: 5px;
   padding: 3.5px 8px;
   display: flex;
@@ -298,7 +299,7 @@
   gap: 5px;
   font-size: 10.5px;
   font-family: monospace;
-  color: rgba(255, 255, 255, 0.65);
+  color: #4b5563;
 }
 
 .lockIcon {
@@ -442,7 +443,7 @@
 
 .detailLabel {
   font-size: 0.72rem;
-  color: var(--clr-text-light, #a0a0a0);
+  color: #111827 !important;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   font-weight: 700;
@@ -681,63 +682,64 @@
 }
 
 .formCard {
-  background: #141612;
-  padding: 3rem;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: #ffffff;
+  padding: 1.75rem 2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 .formCardTitle {
   font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.35rem;
 }
 
 .formCardSubtitle {
-  color: var(--clr-text-light, #a0a0a0);
-  font-size: 1rem;
-  margin-bottom: 2rem;
+  color: #4b5563 !important;
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
 }
 
 .contactForm {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .formRow {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
   flex: 1;
 }
 
 .formLabel {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   font-weight: 700;
-  color: #888;
+  color: #374151;
 }
 
 .inputCardField,
 .selectCardField,
 .textCardArea {
   width: 100%;
-  background: #1a1c18;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  padding: 1rem 1.2rem;
+  background: #f8faf8;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  color: #111827;
+  padding: 0.65rem 0.9rem;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.92rem;
   outline: none;
   transition: border-color 0.3s ease;
 }
@@ -751,7 +753,7 @@
 .selectCardField {
   appearance: none;
   cursor: pointer;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 1.2rem center;
   background-size: 1em;
@@ -795,14 +797,17 @@
 
 .connectImageWrapper {
   width: 100%;
-  max-height: 550px;
-  /* Constrain height so tall images don't stretch the page */
+  max-width: 380px;
+  max-height: 360px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
   border-radius: 20px;
   overflow: hidden;
   position: relative;
   display: flex;
-  align-items: flex-start;
-  /* Align image to top */
+  align-items: center;
   justify-content: center;
 }
 
@@ -909,7 +914,7 @@
   border-radius: 50px;
   border: 1px solid rgba(255,255,255,0.1);
   background: transparent;
-  color: var(--clr-text-light, #a0a0a0);
+  color: #111827 !important;
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.25s;

@@ -53,11 +53,21 @@ const services = [
     imageStyle: 'full',
   },
   {
-    title: 'Logo, Brand Identity & Brochure',
+    title: 'Logo & Brand Identity',
     slug: 'logo-brand-identity',
-    description: 'Memorable logos, complete brand identity kits, and print-ready corporate brochures.',
+    description: 'Memorable custom logos, brand guidelines, and visual identity kits built for lasting recall.',
     icon: <FiPenTool />,
     image: './assets/img/homeservice/service2.svg',
+    bgColor: '#ffffff',
+    hoverTextColor: '#000000',
+    imageStyle: 'small',
+  },
+  {
+    title: 'Brochure Designing',
+    slug: 'brochure-designing',
+    description: 'Print-ready and digital corporate brochures that showcase your products and services clearly.',
+    icon: <FiPenTool />,
+    image: './assets/img/homeservice/service5.svg',
     bgColor: '#ffffff',
     hoverTextColor: '#000000',
     imageStyle: 'small',
@@ -66,15 +76,13 @@ const services = [
 
 const BG_COLORS = [
   '#ffffff',
-  'linear-gradient(135deg, #091236, #1E215D, #2B32B2)',
-  '#ffffffff',
-  'linear-gradient(135deg, #2b102b, #451b4d, #70287a)',
-  'linear-gradient(135deg, #4b120c, #7a2213, #a43419)',
-  '#f4f4f5',
-  'linear-gradient(135deg, #1c1c1c, #333333, #4d4d4d)',
-  '#ffffffff',
+  'linear-gradient(135deg, #0b160c, #142616, #1d3820)',
+  '#ffffff',
+  'linear-gradient(135deg, #0c150d, #162918, #213d24)',
+  '#f4f8f4',
+  'linear-gradient(135deg, #0d190e, #182c1a)',
 ]
-const HOVER_COLORS = ['#000000', '#ffffff', '#000000ff', '#ffffff', '#ffffff', '#000000', '#ffffff', '#000000ff']
+const HOVER_COLORS = ['#000000', '#ffffff', '#000000', '#ffffff', '#000000', '#ffffff']
 
 const getServiceIcon = (service, index) => {
   // Only accept if it's already a valid React component element
@@ -120,7 +128,7 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
     ? servicesData.filter(s => (s.status ? s.status === 'active' : true) && Boolean(s.isFeatured))
     : services.filter(s => (s.status ? s.status === 'active' : true));
 
-  const displayServices = servicesData ? filteredServices : (filteredServices.length > 0 ? filteredServices : []);
+  const displayServices = [...services, ...services];
 
   const subtitle = homeExtraData?.service_subtitle || 'Our Services';
   const mainTitle = homeExtraData?.service_title || 'Innovative IT Solutions for <br /> Your Business Growth';
@@ -169,7 +177,7 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
               {serviceIcon}
             </div>
           </div>
-          <h3 className={styles.title}>{service.title}</h3>
+          <h3 className={styles.title} style={{ color: service.hoverTextColor === '#ffffff' ? '#ffffff' : '#111827' }}>{service.title}</h3>
           <div className={styles.description} dangerouslySetInnerHTML={{ __html: desc }} />
           <div className={styles.cardHoverArrow}>
             <span className={styles.expandText}>Explore Service</span>
@@ -203,37 +211,21 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
             </div>
           </motion.div>
 
-          {/* Desktop Grid Layout (Visible on desktop/tablet) */}
-          <motion.div 
-            variants={staggerContainer(0.06, 0.02)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            className={styles.desktopGridContainer}
-          >
-            {displayServices.map((service, index) => (
-              <motion.div key={index} variants={serviceCardVariant} className={styles.gridItem}>
-                {renderCardContent(service, index, false)}
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Mobile Swiper Carousel (Visible on mobile screens) */}
-          <div className={styles.mobileCarouselWrapper}>
+          {/* Unified Responsive Swiper Slider (Desktop + Mobile) */}
+          <div style={{ display: 'block', width: '100%' }}>
             {isMounted && (
               <Swiper
                 direction="horizontal"
                 modules={[Autoplay]}
-                slidesPerView={1.2}
-                centeredSlides={true}
-                spaceBetween={16}
-                loop={displayServices.length > 2}
+                slidesPerView={1.18}
+                spaceBetween={18}
+                loop={true}
                 autoplay={{
                   delay: 3600,
                   disableOnInteraction: false,
                   pauseOnMouseEnter: true,
                 }}
-                speed={600}
+                speed={650}
                 onSwiper={(swiper) => {
                   swiperRef.current = swiper;
                 }}
@@ -242,30 +234,14 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
                 }}
                 className={styles.mobileSwiper}
                 breakpoints={{
-                  320: {
-                    slidesPerView: 1.18,
-                    centeredSlides: true,
-                    spaceBetween: 14,
-                  },
-                  420: {
-                    slidesPerView: 1.25,
-                    centeredSlides: true,
-                    spaceBetween: 16,
-                  },
-                  640: {
-                    slidesPerView: 1.45,
-                    centeredSlides: true,
-                    spaceBetween: 20,
-                  },
-                  768: {
-                    slidesPerView: 2,
-                    centeredSlides: false,
-                    spaceBetween: 24,
-                  }
+                  320: { slidesPerView: 1.18, spaceBetween: 16 },
+                  640: { slidesPerView: 2, spaceBetween: 18 },
+                  992: { slidesPerView: 3, spaceBetween: 20 },
+                  1200: { slidesPerView: 4, spaceBetween: 22 },
                 }}
               >
                 {displayServices.map((service, index) => (
-                  <SwiperSlide key={service._id || service.slug || index} className={styles.carouselSlide}>
+                  <SwiperSlide key={index}>
                     {renderCardContent(service, index, true)}
                   </SwiperSlide>
                 ))}

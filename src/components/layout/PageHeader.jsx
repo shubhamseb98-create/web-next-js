@@ -48,7 +48,13 @@ export default function PageHeader({
           backgroundImage: `url(${finalBg})`,
         }}
       >
-        <div className="page-header-overlay"></div>
+        <div
+          className="page-header-overlay"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(10, 14, 8, 0.72) 0%, rgba(10, 14, 8, 0.45) 60%, rgba(10, 14, 8, 0.25) 100%)",
+          }}
+        ></div>
         <div className="container-fluid-px page-header-container">
           <div className="page-header-content">
             {/* Breadcrumb placed ABOVE the title — matching the WebTycoons original signature design */}
@@ -74,15 +80,20 @@ export default function PageHeader({
             {/* The banner title is the document's primary heading (H1). */}
             <h1
               className="page-header-title"
+              style={{ color: "#ffffff" }}
               dangerouslySetInnerHTML={{ __html: title }}
             ></h1>
 
             {subtitle && !description && (
-              <p className="page-header-desc">{subtitle}</p>
+              <p className="page-header-desc" style={{ color: "rgba(255, 255, 255, 0.9)" }}>
+                {subtitle}
+              </p>
             )}
 
             {description && (
-              <p className="page-header-desc">{description}</p>
+              <p className="page-header-desc" style={{ color: "rgba(255, 255, 255, 0.9)" }}>
+                {description}
+              </p>
             )}
 
             {children && (

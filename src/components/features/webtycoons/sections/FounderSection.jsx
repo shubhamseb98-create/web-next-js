@@ -68,7 +68,30 @@ export default function FounderSection({ founderData }) {
   const hasBadge3 = Boolean(badge_3_text && badge_3_text.trim());
 
   return (
-    <section className={styles.section} id="founder">
+    <section
+      className={styles.section}
+      id="founder"
+      style={{
+        backgroundColor: '#050806',
+        paddingTop: '60px',
+        paddingBottom: '60px',
+      }}
+    >
+      {/* Flipped Glowing Green Curved Lines Background */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'url(/images/founder-bg.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          filter: 'brightness(1.25) saturate(1.9)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
       {/* Background ambient lighting */}
       <div className={styles.ambientGlowLeft} aria-hidden="true" />
       <div className={styles.ambientGlowRight} aria-hidden="true" />
@@ -94,14 +117,21 @@ export default function FounderSection({ founderData }) {
                 </h2>
               </motion.div>
 
-              {/* Founder Header (Name & Designation Badge) */}
+              {/* Founder Header (Name) */}
               <motion.div variants={fadeUp} className={styles.founderIntroHeader}>
                 <h3 className={styles.founderName}>{name}</h3>
-                <span className={styles.founderRoleBadge}>{role}</span>
               </motion.div>
 
               {/* Founder Quote Card */}
-              <motion.div variants={fadeUp} className={styles.quoteCard}>
+              <motion.div
+                variants={fadeUp}
+                className={styles.quoteCard}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(82, 164, 54, 0.35)',
+                  boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45)',
+                }}
+              >
                 <div className={styles.quoteHeader}>
                   <Quote className={styles.quoteIcon} />
                   <span className={styles.quoteTag}>{quote_tag}</span>
@@ -117,11 +147,45 @@ export default function FounderSection({ founderData }) {
               </motion.div>
 
               {/* Action Buttons & Signature */}
-              <motion.div variants={fadeUp} className={styles.actionRow}>
+              <motion.div variants={fadeUp} className={styles.actionRow} style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                 <Link href={primary_btn_url} className={styles.primaryBtn}>
                   <span>{primary_btn_text}</span>
                   <ArrowRight size={15} className={styles.btnArrowIcon} />
                 </Link>
+                <div className="d-flex align-items-center gap-2">
+                  {linkedin && (
+                    <a
+                      href={linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.linkedinBtn}
+                      aria-label="LinkedIn"
+                      style={{ background: 'rgba(11, 17, 12, 0.92)', color: '#ffffff', border: '1px solid rgba(82, 164, 54, 0.55)' }}
+                    >
+                      <FaLinkedinIn size={14} />
+                    </a>
+                  )}
+                  <a
+                    href={youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.linkedinBtn}
+                    aria-label="YouTube"
+                    style={{ background: 'rgba(11, 17, 12, 0.92)', color: '#ffffff', border: '1px solid rgba(82, 164, 54, 0.55)' }}
+                  >
+                    <FaYoutube size={15} />
+                  </a>
+                  <a
+                    href={instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.linkedinBtn}
+                    aria-label="Instagram"
+                    style={{ background: 'rgba(11, 17, 12, 0.92)', color: '#ffffff', border: '1px solid rgba(82, 164, 54, 0.55)' }}
+                  >
+                    <FaInstagram size={15} />
+                  </a>
+                </div>
               </motion.div>
             </motion.div>
           </div>
@@ -139,66 +203,68 @@ export default function FounderSection({ founderData }) {
                 {/* Ambient Aura Behind Image */}
                 <div className={styles.visualAuraGlow} aria-hidden="true" />
 
-                {/* Main Portrait Frame */}
-                <div className={styles.portraitFrame}>
-                  <div className={styles.frameRing} aria-hidden="true" />
-                  
-                  {/* Tech Corner Brackets */}
-                  <div className={`${styles.cornerAccent} ${styles.cornerTopLeft}`} aria-hidden="true" />
-                  <div className={`${styles.cornerAccent} ${styles.cornerBottomRight}`} aria-hidden="true" />
-
-                  {/* Founder Image */}
+                {/* Main Portrait (No Box, Free-standing Large Transparent PNG) */}
+                <div style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'center' }}>
+                  {/* Softly Masked Generated Emerald Glass Panels Behind Portrait */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: '-10% -10% 0 -10%',
+                      backgroundImage: 'url(/images/founder-portrait-bg.jpg)',
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      maskImage: 'radial-gradient(ellipse at 50% 48%, black 42%, transparent 76%)',
+                      WebkitMaskImage: 'radial-gradient(ellipse at 50% 48%, black 42%, transparent 76%)',
+                      zIndex: 1,
+                      pointerEvents: 'none',
+                      opacity: 0.9,
+                    }}
+                  />
                   <Image
-                    src={image}
+                    src="/images/dheeraj-transparent.png"
                     alt={alt}
-                    width={480}
-                    height={560}
-                    className={styles.founderImage}
+                    width={620}
+                    height={720}
+                    style={{
+                      position: 'relative',
+                      zIndex: 2,
+                      width: '100%',
+                      maxWidth: '380px',
+                      height: 'auto',
+                      objectFit: 'contain',
+                      display: 'block',
+                      maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                    }}
                     priority
                   />
 
                   {/* Bottom Vignette Gradient */}
                   <div className={styles.imageBottomGradient} aria-hidden="true" />
 
-                  {/* Merged Founder Signature + Social Icons Overlay on Image */}
+                  {/* Founder Signature Overlay on Image */}
                   <div
                     style={{
                       position: 'absolute',
-                      left: '14px',
-                      right: '14px',
-                      bottom: '14px',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      bottom: '12px',
                       zIndex: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      padding: '0.7rem 0.95rem',
-                      borderRadius: '14px',
-                      background: 'rgba(6, 10, 7, 0.82)',
-                      backdropFilter: 'blur(12px)',
-                      border: '1px solid rgba(82, 164, 54, 0.45)',
+                      pointerEvents: 'none',
+                      textAlign: 'center',
+                      whiteSpace: 'nowrap',
                     }}
                   >
-                    <div>
-                      <div className={styles.signatureScript} style={{ fontSize: '1.25rem', lineHeight: 1.1 }}>
-                        {signature_text}
-                      </div>
-                      <div className={styles.signatureSubtext} style={{ fontSize: '0.68rem' }}>
-                        {signature_subtext}
-                      </div>
-                    </div>
-                    <div className="d-flex align-items-center gap-2">
-                      {linkedin && (
-                        <a href={linkedin} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="LinkedIn">
-                          <FaLinkedinIn size={13} />
-                        </a>
-                      )}
-                      <a href={youtube} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="YouTube">
-                        <FaYoutube size={14} />
-                      </a>
-                      <a href={instagram} target="_blank" rel="noopener noreferrer" className={styles.linkedinBtn} aria-label="Instagram">
-                        <FaInstagram size={14} />
-                      </a>
+                    <div
+                      className={styles.signatureScript}
+                      style={{
+                        fontSize: '1.85rem',
+                        lineHeight: 1.1,
+                        textShadow: '0 2px 12px rgba(0, 0, 0, 0.9), 0 4px 20px rgba(0, 0, 0, 0.75)',
+                      }}
+                    >
+                      {signature_text}
                     </div>
                   </div>
                 </div>

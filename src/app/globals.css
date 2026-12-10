@@ -1043,26 +1043,26 @@ body {
 }
 
 /* Global light theme for all content sections & footer */
-body section:not(#hero):not(.page-header),
+body section:not(#hero):not(.page-header):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials),
 footer {
   background-color: #f8faf8 !important;
   background-image: none !important;
   color: #111827 !important;
 }
 
-body section:not(#hero):not(.page-header):not(#cta) .section-heading,
-body section:not(#hero):not(.page-header):not(#cta) h2,
-body section:not(#hero):not(.page-header):not(#cta) h3 {
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) .section-heading,
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) h2,
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) h3 {
   color: #111827 !important;
 }
 
-body section:not(#hero):not(.page-header):not(#cta) .section-description,
-body section:not(#hero):not(.page-header):not(#cta) p {
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) .section-description,
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) p {
   color: #4b5563 !important;
 }
 
 /* Light theme inner cards, FAQs, and text contrast */
-body section:not(#hero):not(.page-header):not(#cta) :is(h1, h2, h3, h4, strong) {
+body section:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) :is(h1, h2, h3, h4, strong) {
   color: #111827 !important;
 }
 
@@ -1084,6 +1084,114 @@ body section#blog:not(#hero):not(.page-header):not(#cta) a :is(h3, h4) {
   color: #ffffff !important;
 }
 
+/* Keep Footer Let's Connect button text crisp white */
+body footer a[href="/contact"] {
+  color: #ffffff !important;
+}
+
+/* Global 60px top/bottom padding & remove 100vh from all content sections */
+html body section:not(#hero):not(.page-header) {
+  padding-top: 60px !important;
+  padding-bottom: 60px !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* Dark theme for Clients, Tech Stack, FAQ, and Testimonials Sections */
+body section#clients,
+body section#tech-stack,
+body section#faq,
+body section#testimonials {
+  background-color: #050806 !important;
+  color: #ffffff !important;
+}
+html body section#clients > *:not([aria-hidden="true"]),
+html body section#tech-stack > *:not([aria-hidden="true"]),
+html body section#faq > *:not([aria-hidden="true"]),
+html body section#testimonials > *:not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 2;
+}
+html body section#clients :is(h1, h2, h3, h4, .section-heading),
+html body section#tech-stack :is(h1, h2, h3, h4, span:not(.section-label), .section-heading),
+html body section#faq :is(h1, h2, h3, h4, button, span:not(.section-label), .section-heading),
+html body section#testimonials :is(h1, h2, h3, h4, .section-heading) {
+  color: #ffffff !important;
+}
+html body section#clients p,
+html body section#tech-stack p,
+html body section#faq p,
+html body section#testimonials p {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+html body section#faq [class*="faqItem"],
+html body section#faq [class*="categoryCard"],
+html body section#faq [class*="accordionItem"],
+html body section#faq div[style*="border-radius"] {
+  background: rgba(14, 24, 16, 0.55) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(82, 164, 54, 0.35) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35) !important;
+}
+html body section#faq button {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body :is(#clients, #tech-stack, #faq, #testimonials) > div[aria-hidden="true"] {
+  filter: brightness(1.28) saturate(1.95) !important;
+  opacity: 0.9 !important;
+}
+html body section#clients [class*="logo"] img {
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.9 !important;
+}
+html body section#clients [class*="marquee"]::before {
+  background: linear-gradient(to right, #050806 0%, transparent 100%) !important;
+}
+html body section#clients [class*="marquee"]::after {
+  background: linear-gradient(to left, #050806 0%, transparent 100%) !important;
+}
+html body section#clients [class*="fade"],
+html body section#clients [class*="Fade"] {
+  display: none !important;
+}
+html body section#clients::before,
+html body section#clients::after,
+html body section#clients *::before,
+html body section#clients *::after {
+  background: transparent !important;
+  background-image: none !important;
+}
+body section#founder {
+  background-color: #050806 !important;
+  color: #ffffff !important;
+}
+body section#founder :is(h2, h3) {
+  color: #ffffff !important;
+}
+body section#founder p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+body section#founder::before,
+body section#founder::after {
+  display: none !important;
+}
+html body section#founder [class*="quoteCard"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(82, 164, 54, 0.35) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Ensure Blog Detail breadcrumb & All Articles button are dark */
+body article .blog-breadcrumb-pill :is(a, span),
+body article a[href="/blog"] {
+  color: #111827 !important;
+}
+body article img {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
 /* Keep dark-background Portfolio cards crisp white text */
 body section#portfolio :is(h1, h2, h3, h4, p, span:not(.section-label)) {
   color: #ffffff !important;
@@ -1095,10 +1203,7 @@ body section#portfolio :is(h1, h2, h3, h4, p, span:not(.section-label)) {
   color: #111827 !important;
 }
 
-#faq > div > div:last-child > div {
-  background: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.12) !important;
-}
+
 
 /* ClientsSlider: make white logos dark on light background */
 #clients img[alt*="Logo"],

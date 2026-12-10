@@ -277,7 +277,31 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
   }, []);
 
   return (
-    <section className={styles.section} id="clients">
+    <section
+      className={styles.section}
+      id="clients"
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        backgroundColor: '#050806',
+      }}
+    >
+      {/* Dark Emerald Glass Ribbons Background */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: '#050806',
+          backgroundImage: 'url(/images/founder-bg.jpg)',
+          backgroundSize: '100% 100%',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.75,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
       {/* ── Interactive Floating Particle Constellation Canvas ── */}
       <canvas ref={canvasRef} className={styles.particleCanvas} aria-hidden="true" />
 
@@ -472,7 +496,7 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
             right: 0,
             bottom: 0,
             height: '56px',
-            background: 'linear-gradient(to bottom, transparent, #f8faf8)',
+            background: 'linear-gradient(to bottom, transparent, #050806)',
             pointerEvents: 'none',
             zIndex: 5,
           }}

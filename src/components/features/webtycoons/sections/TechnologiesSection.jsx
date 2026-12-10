@@ -101,7 +101,22 @@ const TechnologiesSection = ({ technologiesData, homeExtraData }) => {
   if (frontArr.length === 0 && backArr.length === 0) return null;
 
   return (
-    <section className={styles.sectionWrapper}>
+    <section className={styles.sectionWrapper} id="tech-stack" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#050806' }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: '#050806',
+          backgroundImage: 'url(/images/founder-bg.jpg)',
+          backgroundSize: '100% 100%',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.75,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
       
       {/* Floating Background Logos */}
       <div className={styles.bgLogosContainer}>

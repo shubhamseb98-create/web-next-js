@@ -112,7 +112,22 @@ const TestimonialsSection = ({ testimonialsData, homeExtraData }) => {
   const activeDot = Math.min(2, Math.floor((activeIndex / displayData.length) * 3));
 
   return (
-    <section className={styles.sectionWrapper} ref={sectionRef}>
+    <section className={styles.sectionWrapper} id="testimonials" ref={sectionRef} style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#050806' }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: '#050806',
+          backgroundImage: 'url(/images/testimonials-bg.jpg?v=2)',
+          backgroundSize: '100% 100%',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.75,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
       <div className="container-fluid-px">
         
         {/* Header */}

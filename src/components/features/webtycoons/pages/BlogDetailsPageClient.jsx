@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import CallToAction from '../sections/CallToAction';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { 
   Calendar, 
@@ -341,20 +342,6 @@ export default function BlogDetailsPageClient({ post, relatedPosts = [] }) {
                 }}
               />
 
-              {/* Author Bio Box */}
-              <div className="author-bio-card">
-                <div className="author-bio-avatar">
-                  {authorName.charAt(0).toUpperCase()}
-                </div>
-                <div className="author-bio-info">
-                  <span className="author-badge-label">Written by</span>
-                  <h4 className="author-bio-name">{authorName}</h4>
-                  <p className="author-bio-desc">
-                    Senior Digital Strategist & Technology Architect at WebTycoons. Dedicated to building world-class web applications and high-conversion digital experiences.
-                  </p>
-                </div>
-              </div>
-
             </div>
 
             {/* Right Sticky Sidebar */}
@@ -447,45 +434,6 @@ export default function BlogDetailsPageClient({ post, relatedPosts = [] }) {
                   </div>
                 </div>
 
-                {/* Free Consultation Sticky Card */}
-                <div className="sidebar-cta-card">
-                  <div className="cta-icon-pill">
-                    <Sparkles className="w-4 h-4 text-emerald-400" />
-                  </div>
-                  <h4 className="sidebar-cta-heading">Ready to transform your web presence?</h4>
-                  <p className="sidebar-cta-text">
-                    Let's discuss your project goals with our senior engineering team.
-                  </p>
-                  <Link 
-                    href="/contact" 
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '6px',
-                      width: '100%',
-                      padding: '10px 16px',
-                      borderRadius: '100px',
-                      backgroundColor: '#52a436',
-                      color: '#ffffff',
-                      fontSize: '12px',
-                      fontWeight: '800',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.8px',
-                      textDecoration: 'none',
-                      boxShadow: '0 4px 15px rgba(82, 164, 54, 0.4)',
-                      transition: 'all 0.25s ease',
-                      whiteSpace: 'nowrap'
-                    }}
-                  >
-                    <span>Book a Free Call</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </Link>
-                </div>
-
               </div>
             </aside>
 
@@ -493,73 +441,8 @@ export default function BlogDetailsPageClient({ post, relatedPosts = [] }) {
         </div>
       </section>
 
-      {/* ── Bottom High-Conversion CTA Banner ── */}
-      <section className="blog-bottom-cta-section">
-        <div className="container-fluid-px">
-          <div className="blog-cta-banner-box">
-            <div className="cta-banner-glow" />
-            <div className="cta-banner-content">
-              <span className="cta-eyebrow-text">DISCUSS YOUR NEXT PROJECT</span>
-              <h3 className="cta-headline-text">
-                Build High-Performing Digital Products with <span className="text-emerald-400">WebTycoons</span>
-              </h3>
-              <p className="cta-sub-text">
-                From bespoke design systems to complex full-stack web applications, we engineer solutions that scale.
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap', marginTop: '24px' }}>
-                <Link 
-                  href="/contact" 
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '12px 28px',
-                    borderRadius: '100px',
-                    backgroundColor: '#52a436',
-                    color: '#ffffff',
-                    fontSize: '13px',
-                    fontWeight: '800',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.8px',
-                    textDecoration: 'none',
-                    boxShadow: '0 6px 20px rgba(82, 164, 54, 0.5)',
-                    transition: 'all 0.25s ease',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  <span>Start Your Project</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </Link>
-                
-                <Link 
-                  href="/projects" 
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    padding: '12px 26px',
-                    borderRadius: '100px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    color: '#ffffff',
-                    fontSize: '13px',
-                    fontWeight: '700',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.8px',
-                    textDecoration: 'none',
-                    transition: 'all 0.25s ease',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  <span>View Our Portfolio</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Bottom High-Conversion CTA Banner (Homepage CTA) ── */}
+      <CallToAction />
 
       {/* ── Scoped Premium CSS ── */}
       <style jsx>{`
@@ -1244,6 +1127,53 @@ export default function BlogDetailsPageClient({ post, relatedPosts = [] }) {
           background: rgba(255, 255, 255, 0.08);
           border-color: rgba(255, 255, 255, 0.25);
           transform: translateY(-2px);
+        }
+
+        /* Light Theme Overrides + Sticky Related Insights */
+        article,
+        .blog-hero-section,
+        .blog-article-body-section {
+          background: #f8faf8 !important;
+          color: #111827 !important;
+        }
+        .blog-hero-section :is(h1, h2, h3, a, span, div),
+        article > section:first-of-type :is(h1, h2, h3, a, span, svg) {
+          color: #111827 !important;
+        }
+        article > section:first-of-type img,
+        article > section:first-of-type :is(.featured-image-wrapper, .hero-image-card, .blog-featured-img-wrap) {
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+        }
+        .blog-hero-section .hero-pill-btn,
+        .blog-hero-section .breadcrumb-pill {
+          background: #ffffff !important;
+          border-color: rgba(17, 24, 39, 0.12) !important;
+        }
+        .social-share-strip .share-label,
+        .social-share-strip .share-label span {
+          color: #111827 !important;
+        }
+        .social-share-strip .share-btn {
+          background: #f1f5f9 !important;
+          color: #111827 !important;
+          border: 1px solid rgba(17, 24, 39, 0.14) !important;
+        }
+        .social-share-strip .share-btn span,
+        .social-share-strip .share-btn svg {
+          color: #111827 !important;
+        }
+        .sidebar-sticky-wrapper {
+          position: sticky !important;
+          top: 100px !important;
+        }
+        .sidebar-card {
+          background: #ffffff !important;
+          border: 1px solid rgba(17, 24, 39, 0.08) !important;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05) !important;
+        }
+        .sidebar-card h3,
+        .sidebar-card h4 {
+          color: #111827 !important;
         }
       `}</style>
     </article>

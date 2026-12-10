@@ -139,7 +139,7 @@ export default function FaqDoubtsSection() {
   const [openSubIdx, setOpenSubIdx] = useState(0);
 
   return (
-    <section className={styles.section} id="faq">
+    <section className={styles.section} id="faq" style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#050806' }}>
       <div className="container-fluid-px">
         <div className={styles.header}>
           <span className="section-label">LET&apos;S CLEAR YOUR DOUBTS</span>
@@ -156,7 +156,17 @@ export default function FaqDoubtsSection() {
           {MAIN_FAQ_TOPICS.map((topic, mIdx) => {
             const isMainOpen = openMainIdx === mIdx;
             return (
-              <div key={topic.title} className={`${styles.faqItem} ${isMainOpen ? styles.faqItemOpen : ''}`}>
+              <div
+                key={topic.title}
+                className={`${styles.faqItem} ${isMainOpen ? styles.faqItemOpen : ''}`}
+                style={{
+                  background: 'rgba(14, 24, 16, 0.52)',
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+                  border: '1px solid rgba(82, 164, 54, 0.35)',
+                  boxShadow: '0 8px 28px rgba(0, 0, 0, 0.35)',
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => {
@@ -164,6 +174,7 @@ export default function FaqDoubtsSection() {
                     setOpenSubIdx(0);
                   }}
                   className={styles.faqQuestion}
+                  style={{ background: 'transparent' }}
                   aria-expanded={isMainOpen}
                 >
                   <span className={styles.faqQText}>

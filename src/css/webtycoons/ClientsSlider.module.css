@@ -492,11 +492,11 @@
 
 /* Light theme edge gradients & dark logos */
 .edgeGradientLeft {
-  background: linear-gradient(to right, #f8faf8 0%, transparent 100%) !important;
+  background: linear-gradient(to right, #050806 0%, transparent 100%) !important;
 }
 
 .edgeGradientRight {
-  background: linear-gradient(to left, #f8faf8 0%, transparent 100%) !important;
+  background: linear-gradient(to left, #050806 0%, transparent 100%) !important;
 }
 
 .marqueeTrack a img {

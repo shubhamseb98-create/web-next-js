@@ -1089,6 +1089,13 @@ body footer a[href="/contact"] {
   color: #ffffff !important;
 }
 
+/* Ensure primary green buttons stay visible on hover */
+body a.btnPrimary:hover,
+body button.btnPrimary:hover {
+  background: #3f8a27 !important;
+  color: #ffffff !important;
+}
+
 /* Global 60px top/bottom padding & remove 100vh from all content sections */
 html body section:not(#hero):not(.page-header) {
   padding-top: 60px !important;

@@ -271,33 +271,58 @@ export default function VideoAiChatbot() {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Open Video AI Chat with Dheeraj Sir"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '90px',
-          height: '90px',
-          padding: 0,
-          borderRadius: 0,
-          background: 'transparent',
-          border: 'none',
-          boxShadow: 'none',
-          overflow: 'visible',
-          cursor: 'pointer',
-        }}
-      >
-        <Image
-          src="/images/ai-avatar.png"
-          alt="Dheeraj Sir"
-          width={90}
-          height={90}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply' }}
-        />
-      </button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Open Video AI Chat with Dheeraj Sir"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '90px',
+            height: '90px',
+            padding: 0,
+            borderRadius: 0,
+            background: 'transparent',
+            border: 'none',
+            boxShadow: 'none',
+            overflow: 'visible',
+            cursor: 'pointer',
+            flexShrink: 0,
+          }}
+        >
+          <Image
+            src="/images/ai-avatar.png"
+            alt="Dheeraj Sir"
+            width={90}
+            height={90}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        </button>
+
+        {!open && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            style={{
+              position: 'relative',
+              background: '#ffffff',
+              color: '#111827',
+              border: '1.5px solid #52a436',
+              borderRadius: '18px 18px 18px 4px',
+              padding: '7px 14px',
+              fontSize: '0.8rem',
+              fontWeight: 600,
+              boxShadow: '0 8px 22px rgba(0, 0, 0, 0.16)',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Ask anything...
+          </button>
+        )}
+      </div>
     </div>
   );
 }

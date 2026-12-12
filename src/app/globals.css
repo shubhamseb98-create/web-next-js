@@ -1096,6 +1096,22 @@ body button.btnPrimary:hover {
   color: #ffffff !important;
 }
 
+/* Keep ServicesGrid card title white on dark hover & show description only on hover */
+html body section#services:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) a:hover :is(h3, h4) {
+  color: #111827 !important;
+}
+html body section#services:not(#hero):not(.page-header):not(#cta):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) .swiper-slide:hover h3[style*="255"] {
+  color: #ffffff !important;
+}
+html body section#services [class*="card"] p[class*="description"] {
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+}
+html body section#services [class*="card"]:hover p[class*="description"] {
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+
 /* Global 60px top/bottom padding & remove 100vh from all content sections */
 html body section:not(#hero):not(.page-header) {
   padding-top: 60px !important;

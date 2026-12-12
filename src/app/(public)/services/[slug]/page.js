@@ -54,6 +54,69 @@ export async function generateStaticParams() {
 }
 
 const STATIC_SERVICE_DATA = {
+  'logo-brand-identity': {
+    title: 'Logo & Brand Identity',
+    slug: 'logo-brand-identity',
+    category: 'Branding & Design',
+    shortDesc: 'Memorable custom logos, brand guidelines, and visual identity kits built for lasting recall.',
+    description: '<p>We craft distinctive logos, color systems, typography, and complete brand identity kits that make your business instantly recognizable across digital and print touchpoints.</p>',
+    whatIsIt: 'A complete visual identity system including custom logo marks, brand guidelines, stationery, and social media kits.',
+    whoNeedsIt: 'Startups, MSMEs, and growing enterprises launching a new brand or rebranding for higher market authority.',
+    benefits: ['100% Original Vector Logo', 'Complete Brand Guidelines PDF', 'Color & Typography System', 'Print & Digital Ready Files'],
+    features: [
+      { title: 'Custom Logo Concepts', desc: 'Multiple unique logo directions tailored to your industry and audience.' },
+      { title: 'Brand Style Guide', desc: 'Clear usage rules for colors, fonts, spacing, and logo placement.' },
+      { title: 'Stationery & Social Kit', desc: 'Business cards, letterheads, and social profile assets.' },
+    ],
+    processSteps: [
+      { step: '01', title: 'Brand Discovery', desc: 'Understanding your brand values, audience, and market positioning.' },
+      { step: '02', title: 'Concept Sketching', desc: 'Exploring distinct visual directions and typography pairings.' },
+      { step: '03', title: 'Refinement & Polish', desc: 'Iterating on the chosen concept until every curve is pixel-perfect.' },
+      { step: '04', title: 'Final Brand Kit', desc: 'Delivering AI, SVG, EPS, PNG, and brand guideline documentation.' },
+    ],
+  },
+  'aeo-geo-llm': {
+    title: 'AEO, GEO & LLM Optimization',
+    slug: 'aeo-geo-llm',
+    category: 'AI Search & SEO',
+    shortDesc: 'Rank in AI answers, ChatGPT, Perplexity, and Google AI Overviews with AEO & GEO.',
+    description: '<p>Future-proof your organic visibility with Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and LLM citation strategies so AI assistants recommend your brand first.</p>',
+    whatIsIt: 'Next-generation search optimization focused on structured entities, schema markup, and authoritative content for AI search engines.',
+    whoNeedsIt: 'Businesses that want to capture high-intent traffic from ChatGPT, Perplexity, Gemini, and Google AI Overviews.',
+    benefits: ['AI Overview Citations', 'Structured Schema Markup', 'Entity & Knowledge Graph SEO', 'Higher Intent Organic Leads'],
+    features: [
+      { title: 'Schema & Entity Architecture', desc: 'Rich JSON-LD schemas that help LLMs understand and cite your services.' },
+      { title: 'Conversational Content', desc: 'Q&A and topical authority clusters built for AI answer extraction.' },
+      { title: 'AI Visibility Tracking', desc: 'Monitoring brand mentions across major AI search platforms.' },
+    ],
+    processSteps: [
+      { step: '01', title: 'AI Visibility Audit', desc: 'Checking how ChatGPT, Perplexity, and Google AI currently represent your brand.' },
+      { step: '02', title: 'Entity & Schema Setup', desc: 'Implementing structured data and authoritative brand signals.' },
+      { step: '03', title: 'Content Optimization', desc: 'Structuring pages for direct, citable AI answers.' },
+      { step: '04', title: 'Continuous Monitoring', desc: 'Tracking citations and expanding topical authority.' },
+    ],
+  },
+  'brochure-designing': {
+    title: 'Brochure Designing',
+    slug: 'brochure-designing',
+    category: 'Branding & Print',
+    shortDesc: 'Print-ready and digital corporate brochures that showcase your products and services clearly.',
+    description: '<p>High-impact corporate brochures, product catalogs, and digital pitch decks designed to convert prospects in meetings, trade shows, and WhatsApp/email outreach.</p>',
+    whatIsIt: 'Custom-designed multi-page or tri-fold brochures delivered in both print-ready CMYK and lightweight digital PDF formats.',
+    whoNeedsIt: 'Manufacturers, B2B companies, real estate developers, and service providers presenting offerings to clients.',
+    benefits: ['Print-Ready CMYK + Bleed', 'Lightweight Digital PDF', 'Persuasive Copy & Layout', 'Custom Infographics'],
+    features: [
+      { title: 'Corporate & Product Catalogs', desc: 'Clean, scannable layouts for products, specs, and pricing.' },
+      { title: 'Print & Digital Formats', desc: 'High-res CMYK files for printers plus compressed PDFs for WhatsApp.' },
+      { title: 'Brand-Aligned Visuals', desc: 'Consistent typography, colors, and custom iconography.' },
+    ],
+    processSteps: [
+      { step: '01', title: 'Content & Structure', desc: 'Organizing your products, USPs, and call-to-actions.' },
+      { step: '02', title: 'Layout & Visual Design', desc: 'Designing clean, modern spreads with strong visual hierarchy.' },
+      { step: '03', title: 'Review & Revisions', desc: 'Fine-tuning copy, images, and technical details.' },
+      { step: '04', title: 'Print & PDF Delivery', desc: 'Delivering press-ready files and shareable digital PDFs.' },
+    ],
+  },
   'crm': {
     title: 'CRM (Customer Relationship Management)',
     shortDesc: 'Centralize leads, automate WhatsApp follow-ups, and close more deals with custom CRM workflows.',

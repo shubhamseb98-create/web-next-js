@@ -1,6 +1,9 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import { motion, useInView, useMotionValue, useTransform, useScroll, animate } from 'framer-motion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
@@ -63,12 +66,42 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
 
   const StatsCounter = ({ achievementsData, homeExtraData }) => {
     const ref = useRef(null)
+    const timelineWrapperRef = useRef(null)
+    const trackRef = useRef(null)
+    const lineRef = useRef(null)
     const swiperRef = useRef(null)
     const isInView = useInView(ref, { once: true, amount: 0.1 })
     const isMobile = useIsMobile()
     const [activeIndex, setActiveIndex] = useState(0)
-    
     const displayStats = achievementsData?.length > 0 ? achievementsData : stats;
+
+    useGSAP(() => {
+      if (typeof window === 'undefined' || window.innerWidth < 768) return
+      if (!timelineWrapperRef.current || !trackRef.current || !lineRef.current) return
+      gsap.registerPlugin(ScrollTrigger)
+
+      const getScrollAmount = () => {
+        if (!trackRef.current || !timelineWrapperRef.current) return 500
+        return Math.max(trackRef.current.scrollWidth - timelineWrapperRef.current.clientWidth + 80, 500)
+      }
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: timelineWrapperRef.current,
+          start: 'top 120px',
+          end: () => `+=${Math.max(getScrollAmount() * 2.5, 1400)}`,
+          pin: true,
+          pinType: 'transform',
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      tl.to(trackRef.current, { x: () => -getScrollAmount(), ease: 'none' }, 0)
+      tl.fromTo(lineRef.current, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
+    }, { scope: ref, dependencies: [displayStats.length] })
 
     const renderStatCard = (stat, index, extraCardClass = '') => {
       const cleanLabel = (stat.label || '').replace(/\\+/g, '\n').trim();
@@ -115,7 +148,7 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
     };
 
     return (
-      <section className={`section-py-sm ${styles.section}`} ref={ref}>
+      <section className={`section-py-sm ${styles.section}`} ref={ref} style={{ position: 'relative', zIndex: 10, paddingTop: '36px', paddingBottom: '36px', overflowX: 'clip' }}>
         <div className="container position-relative z-1">
           <SectionHeading 
             subtitle={homeExtraData?.achievement_subtitle || "Why Choose Us"}
@@ -124,19 +157,146 @@ import styles from '../../../../css/webtycoons/StatsCounter.module.css'
           center={true}
         />
         
-        {/* Normal Grid Layout (Tablet & Desktop >= 768px) */}
-        <motion.div 
-          className={styles.cardGrid}
-          variants={staggerContainer(0.15)}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
+        {/* Staggered Horizontal GSAP Pinned Timeline Layout (Tablet & Desktop >= 768px) */}
+        <div
+          ref={timelineWrapperRef}
+          className="d-none d-md-block position-relative"
+          style={{ padding: '16px 0 28px', marginTop: '0', overflow: 'visible' }}
         >
-          {displayStats.map((stat, index) => (
-            <motion.div key={stat._id || stat.id || index} className={styles.statCardWrapper} variants={staggerItem}>
-              {renderStatCard(stat, index)}
-            </motion.div>
-          ))}
-        </motion.div>
+          <div
+            ref={trackRef}
+            style={{
+              position: 'relative',
+              display: 'inline-flex',
+              gap: '48px',
+              paddingLeft: '4vw',
+              paddingRight: '8vw',
+              alignItems: 'center',
+              minWidth: '100%',
+            }}
+          >
+            {/* Scroll-Driven Glowing Green Horizontal Timeline Line */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: '2%',
+                right: '2%',
+                height: '3px',
+                transform: 'translateY(-50%)',
+                background: 'rgba(82, 164, 54, 0.14)',
+                zIndex: 0,
+              }}
+            />
+            <div
+              ref={lineRef}
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: '2%',
+                right: '2%',
+                height: '3px',
+                transform: 'translateY(-50%) scaleX(0)',
+                transformOrigin: 'left center',
+                background: 'linear-gradient(90deg, #52a436 0%, #6edb4a 100%)',
+                boxShadow: '0 0 14px rgba(82, 164, 54, 0.55)',
+                zIndex: 1,
+              }}
+            />
+
+            {displayStats.map((stat, index) => {
+              const isTop = index % 2 === 0;
+              const numVal = `${stat.value || stat.number || ''}${stat.suffix || ''}`;
+              return (
+                <div
+                  key={stat._id || stat.id || index}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    position: 'relative',
+                    minHeight: '290px',
+                    width: '280px',
+                    flexShrink: 0,
+                    justifyContent: isTop ? 'flex-start' : 'flex-end',
+                  }}
+                >
+                  {/* Ghost Number Behind Node */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      fontSize: '3rem',
+                      fontWeight: 800,
+                      color: 'rgba(82, 164, 54, 0.14)',
+                      pointerEvents: 'none',
+                      userSelect: 'none',
+                      zIndex: 0,
+                    }}
+                  >
+                    {numVal}
+                  </div>
+
+                  {/* Center Timeline Node */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '50%',
+                      background: '#52a436',
+                      border: '3px solid #ffffff',
+                      boxShadow: '0 0 0 4px rgba(82, 164, 54, 0.25)',
+                      zIndex: 3,
+                    }}
+                  />
+
+                  {/* White Milestone Card */}
+                  <div
+                    style={{
+                      width: '100%',
+                      background: '#ffffff',
+                      border: '1px solid rgba(82, 164, 54, 0.35)',
+                      borderRadius: '16px',
+                      padding: '24px 18px',
+                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.06)',
+                      textAlign: 'center',
+                      position: 'relative',
+                      zIndex: 2,
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        padding: '5px 16px',
+                        borderRadius: '9999px',
+                        background: '#52a436',
+                        color: '#ffffff',
+                        fontSize: '1.05rem',
+                        fontWeight: 700,
+                        marginBottom: '10px',
+                      }}
+                    >
+                      {numVal}
+                    </span>
+                    <div style={{ fontSize: '1.08rem', fontWeight: 600, color: '#111827', lineHeight: 1.35 }}>
+                      {stat.label || stat.title}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Mobile Slider Layout (Active only below 768px) */}
         <div className={styles.mobileCarouselWrapper}>

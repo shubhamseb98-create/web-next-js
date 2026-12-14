@@ -1,9 +1,12 @@
-.footer {
-  background: #000;
+:global(body) .footer {
+  background: #091308 !important;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(82, 164, 54, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(46, 117, 28, 0.1) 0%, transparent 65%);
   padding-top: 6rem;
   padding-bottom: 2rem;
-  color: #fff;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #ffffff !important;
+  border-top: 1px solid rgba(82, 164, 54, 0.25);
 }
 
 .footerTop {
@@ -37,7 +40,7 @@
 
 .colTitle {
   font-size: 0.85rem;
-  color: #666;
+  color: rgba(255, 255, 255, 0.55) !important;
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 2rem;
@@ -65,7 +68,7 @@
 
 .footerLinks a,
 .footerLinksRight a {
-  color: #fff;
+  color: #ffffff !important;
   text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
@@ -81,7 +84,7 @@
 }
 
 .contactInfo {
-  color: #fff;
+  color: #ffffff !important;
   font-size: clamp(1.25rem, 3.2vw, 2.35rem);
   font-weight: 400;
   text-decoration: none;
@@ -139,11 +142,11 @@
 .footerMiddle {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 2rem;
   margin-bottom: 2rem;
   font-size: 0.85rem;
-  color: #666;
+  color: rgba(255, 255, 255, 0.55) !important;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -160,7 +163,7 @@
   font-size: clamp(2.5rem, 11vw, 12.5vw);
   /* Responsive to exactly screen width */
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.88) !important;
   line-height: 1;
   text-align: center;
   width: 100%;
@@ -178,7 +181,7 @@
 
 .brandChar:hover {
   transform: translateY(-20px) scale(1.15);
-  color: #fff;
+  color: #6edb4a !important;
 }
 
 .scrollTopBtn {
@@ -189,8 +192,8 @@
   height: 50px;
   border-radius: 50%;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -200,8 +203,9 @@
 }
 
 .scrollTopBtn:hover {
-  background: #fff;
-  color: #000;
+  background: #52a436;
+  border-color: #52a436;
+  color: #fff;
 }
 
 /* Responsive */

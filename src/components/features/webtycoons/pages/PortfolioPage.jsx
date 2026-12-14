@@ -186,7 +186,7 @@ const PortfolioPage = () => {
               <motion.div key={project.id} variants={fadeUp} className={styles.projectCard}>
                 <div className={styles.cardTop} style={{ background: project.gradient }}>
                   <div className={styles.cardSideTitle}>
-                    <h3 className={styles.verticalTitle} style={{ color: project.textColor }}>{project.title}</h3>
+                    <div className={styles.verticalTitle} style={{ color: project.textColor }}>{project.title}</div>
                   </div>
                   <div className={styles.projectImageWrapper}>
                     <img src={project.image} alt={project.title} className={styles.projectImage} />

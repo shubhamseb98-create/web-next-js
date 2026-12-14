@@ -157,7 +157,8 @@ const LatestThinking = ({ blogsData, homeExtraData }) => {
                       {post.category}
                     </span>
                   )}
-                  <h3
+                  <div
+                    className={styles.cardTitle}
                     style={{
                       fontSize: idx === 0 || idx === 3 ? '1.22rem' : '1rem',
                       fontWeight: 700,
@@ -167,7 +168,7 @@ const LatestThinking = ({ blogsData, homeExtraData }) => {
                     }}
                   >
                     {post.title}
-                  </h3>
+                  </div>
                 </div>
               </Link>
             );

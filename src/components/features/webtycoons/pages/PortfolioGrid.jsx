@@ -193,7 +193,7 @@ export default function PortfolioGrid({ items = [], categories = ['All'], contac
                   >
                     <div className={styles.cardTop} style={{ background: project.themeColor || pStyle.gradient }}>
                       <div className={styles.cardSideTitle}>
-                        <h3 className={styles.verticalTitle} style={{ color: project.themeTextColor || pStyle.textColor }}>{project.title}</h3>
+                        <div className={styles.verticalTitle} style={{ color: project.themeTextColor || pStyle.textColor }}>{project.title}</div>
                       </div>
                       <div className={styles.projectImageWrapper}>
                         <div className={styles.projectImageInner}>

@@ -1154,7 +1154,7 @@
   font-weight: 900;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.04);
+  -webkit-text-stroke: 1.5px rgba(17, 24, 39, 0.12);
   pointer-events: none;
   user-select: none;
   z-index: 1;
@@ -1500,7 +1500,7 @@
   transform: translate(-50%, -50%) scale(0.95);
   font-size: clamp(5.5rem, 8vw, 7.5rem);
   font-weight: 900;
-  color: rgba(255, 255, 255, 0.04);
+  color: rgba(17, 24, 39, 0.07);
   font-family: var(--font-heading, sans-serif);
   pointer-events: none;
   z-index: 2;
@@ -1528,9 +1528,9 @@
 .timelineYearBadge {
   padding: 4px 13px;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.65);
+  background: rgba(82, 164, 54, 0.12);
+  border: 1px solid rgba(82, 164, 54, 0.35);
+  color: #2e751c;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.8px;

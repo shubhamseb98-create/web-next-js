@@ -241,7 +241,7 @@ export default function FaqDoubtsSection() {
                                 />
                               </button>
                               {isSubOpen && (
-                                <div style={{ padding: '0 1rem 0.85rem 1rem', color: '#374151', fontSize: '0.84rem', lineHeight: 1.55 }}>
+                                <div style={{ padding: '0 1rem 0.85rem 1rem', color: 'rgba(255, 255, 255, 0.82)', fontSize: '0.84rem', lineHeight: 1.55 }}>
                                   {sub.a}
                                 </div>
                               )}

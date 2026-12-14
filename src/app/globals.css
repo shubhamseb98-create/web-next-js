@@ -1043,8 +1043,7 @@ body {
 }
 
 /* Global light theme for all content sections & footer */
-body section:not(#hero):not(.page-header):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials),
-footer {
+body section:not(#hero):not(.page-header):not(#founder):not(#clients):not(#tech-stack):not(#faq):not(#testimonials) {
   background-color: #f8faf8 !important;
   background-image: none !important;
   color: #111827 !important;
@@ -1369,11 +1368,11 @@ body section:not(#hero) [class*="dotBtn"]:not([class*="activeDot"]) {
   background: #d1d5db !important;
 }
 
-/* Footer dark readable text on light background */
+/* Footer readable white text on dark background */
 footer a:not([class*="btn"]):not([class*="Btn"]),
 footer span:not([class*="btn"]):not([class*="Btn"]):not([class*="brandChar"]),
 footer p {
-  color: #1f2937 !important;
+  color: #ffffff !important;
 }
 
 /* CallToAction secondary button visible on light background */
@@ -1388,17 +1387,17 @@ footer p {
   color: #ffffff !important;
 }
 
-/* Make footer WEBTYCOONS watermark pure black */
+/* Make footer WEBTYCOONS watermark crisp white */
 footer [class*="watermark"],
 footer [class*="brandText"],
 footer [class*="bigLogo"] {
-  color: #000000 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
   opacity: 1 !important;
 }
 
-/* Pure black footer brandChar & prevent horizontal overflow on all viewports */
+/* White footer brandChar */
 footer [class*="brandChar"] {
-  color: #000000 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 html,
@@ -1425,7 +1424,7 @@ header > div {
 }
 
 footer span[class*="brandChar"] {
-  color: #000000 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 /* Keep CallToAction (#cta) dark card text crisp white */

@@ -230,6 +230,10 @@
   color: #ffffff !important;
 }
 
+:global(body) .projectCard .verticalTitle.verticalTitle.verticalTitle.verticalTitle.verticalTitle.verticalTitle.verticalTitle.verticalTitle {
+  color: #ffffff !important;
+}
+
 .projectImageWrapper {
   flex: 1;
   position: relative;
@@ -443,7 +447,7 @@
 
 .detailLabel {
   font-size: 0.72rem;
-  color: #111827 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   font-weight: 700;

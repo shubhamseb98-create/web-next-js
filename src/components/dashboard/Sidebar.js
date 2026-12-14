@@ -260,7 +260,7 @@ function NavItem({ item, pathname, hasModuleAccess }) {
     borderRadius: '12px',
     backgroundColor: 'transparent',
     border: '1px solid transparent',
-    color: '#94a3b8',
+    color: '#1e293b',
     fontWeight: 500,
     display: 'flex',
     width: '100%',

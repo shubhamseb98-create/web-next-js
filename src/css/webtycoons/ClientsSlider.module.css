@@ -370,7 +370,7 @@
 .hoverOverlayBadge {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,7 +410,7 @@
 .clientTitle {
   font-size: 12px;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

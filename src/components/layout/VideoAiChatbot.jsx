@@ -115,19 +115,19 @@ export default function VideoAiChatbot() {
             maxHeight: 'calc(100vh - 140px)',
             display: 'flex',
             flexDirection: 'column',
-            background: '#0b110c',
-            border: '1px solid rgba(82, 164, 54, 0.45)',
-            borderRadius: '18px',
+            background: '#ffffff',
+            border: '1px solid #e5e7eb',
+            borderRadius: '20px',
             overflow: 'hidden',
-            boxShadow: '0 20px 55px rgba(0, 0, 0, 0.65)',
+            boxShadow: '0 20px 55px rgba(0, 0, 0, 0.16)',
             marginBottom: '12px',
-            color: '#fff',
+            color: '#111827',
           }}
         >
           {/* Header with Dheeraj Sir Face */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.85rem 1rem', background: 'linear-gradient(135deg, rgba(82,164,54,0.22), rgba(10,16,11,0.95))', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.9rem 1rem', background: '#ffffff', borderBottom: '1px solid #f1f5f9', color: '#0f172a' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #6edb4a', flexShrink: 0 }}>
+              <div style={{ width: '38px', height: '38px', borderRadius: '50%', overflow: 'hidden', border: '2px solid #52a436', flexShrink: 0 }}>
                 <Image
                   src="/images/ai-avatar.png"
                   alt="Dheeraj Sir AI Video Chat"
@@ -138,21 +138,21 @@ export default function VideoAiChatbot() {
               </div>
               <div>
                 <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>Dheeraj Sir AI Chat</div>
-                <div style={{ fontSize: '0.72rem', color: '#6edb4a' }}>● Video AI Assistant Online</div>
+                <div style={{ fontSize: '0.72rem', color: '#52a436', fontWeight: 500 }}>● Online</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
+              style={{ background: '#f1f5f9', border: 'none', color: '#64748b', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
             >
               <FiX size={18} />
             </button>
           </div>
 
           {/* Messages */}
-          <div style={{ flex: 1, minHeight: '160px', maxHeight: '250px', overflowY: 'auto', padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ flex: 1, minHeight: '160px', maxHeight: '250px', overflowY: 'auto', padding: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', background: '#f8fafc' }}>
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -186,8 +186,10 @@ export default function VideoAiChatbot() {
                     borderRadius: m.from === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
                     fontSize: '0.82rem',
                     lineHeight: 1.45,
-                    background: m.from === 'user' ? '#52a436' : 'rgba(255,255,255,0.08)',
-                    color: m.from === 'user' ? '#060906' : '#fff',
+                    background: m.from === 'user' ? '#52a436' : '#ffffff',
+                    color: m.from === 'user' ? '#ffffff' : '#1e293b',
+                    border: m.from === 'user' ? 'none' : '1px solid #e2e8f0',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
                     fontWeight: m.from === 'user' ? 600 : 400,
                   }}
                 >
@@ -204,7 +206,7 @@ export default function VideoAiChatbot() {
           </div>
 
           {/* Quick Prompts */}
-          <div style={{ padding: '0 0.85rem 0.65rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+          <div style={{ padding: '0.5rem 0.85rem 0.65rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', background: '#f8fafc' }}>
             {QUICK_REPLIES.map((qr) => (
               <button
                 key={qr.q}
@@ -214,9 +216,11 @@ export default function VideoAiChatbot() {
                   fontSize: '0.72rem',
                   padding: '0.3rem 0.65rem',
                   borderRadius: '9999px',
-                  background: 'rgba(82,164,54,0.16)',
-                  border: '1px solid rgba(82,164,54,0.4)',
-                  color: '#6edb4a',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#334155',
+                  fontWeight: 500,
+                  boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)',
                   cursor: 'pointer',
                 }}
               >
@@ -231,7 +235,7 @@ export default function VideoAiChatbot() {
               e.preventDefault();
               sendMessage(input);
             }}
-            style={{ display: 'flex', gap: '0.5rem', padding: '0.65rem 0.85rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}
+            style={{ display: 'flex', gap: '0.5rem', padding: '0.65rem 0.85rem', borderTop: '1px solid #e5e7eb', background: '#ffffff' }}
           >
             <input
               type="text"
@@ -240,11 +244,11 @@ export default function VideoAiChatbot() {
               placeholder="Ask anything..."
               style={{
                 flex: 1,
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.16)',
+                background: '#f9fafb',
+                border: '1px solid #d1d5db',
                 borderRadius: '9999px',
                 padding: '0.45rem 0.85rem',
-                color: '#fff',
+                color: '#111827',
                 fontSize: '0.82rem',
                 outline: 'none',
               }}
@@ -257,7 +261,7 @@ export default function VideoAiChatbot() {
                 height: '34px',
                 borderRadius: '50%',
                 background: '#52a436',
-                color: '#060906',
+                color: '#ffffff',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
@@ -306,20 +310,54 @@ export default function VideoAiChatbot() {
             type="button"
             onClick={() => setOpen(true)}
             style={{
-              position: 'relative',
+              position: 'absolute',
+              bottom: '100%',
+              left: '56px',
+              marginBottom: '12px',
+              display: 'inline-flex',
+              alignItems: 'center',
               background: '#ffffff',
               color: '#111827',
-              border: '1.5px solid #52a436',
-              borderRadius: '18px 18px 18px 4px',
+              border: '1.5px solid rgba(82, 164, 54, 0.45)',
+              borderRadius: '24px',
               padding: '7px 14px',
-              fontSize: '0.8rem',
+              fontSize: '0.78rem',
               fontWeight: 600,
-              boxShadow: '0 8px 22px rgba(0, 0, 0, 0.16)',
+              boxShadow: '0 10px 26px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06)',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
             }}
           >
-            Ask anything...
+            {/* Thinking cloud trailing bubbles pointing down to avatar head */}
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '14px',
+                bottom: '-9px',
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: '#ffffff',
+                border: '1.5px solid rgba(82, 164, 54, 0.45)',
+                boxShadow: '0 3px 8px rgba(0, 0, 0, 0.1)',
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '8px',
+                bottom: '-16px',
+                width: '5px',
+                height: '5px',
+                borderRadius: '50%',
+                background: '#ffffff',
+                border: '1.5px solid rgba(82, 164, 54, 0.45)',
+                boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
+              }}
+            />
+            <span>Ask me anything...</span>
           </button>
         )}
       </div>

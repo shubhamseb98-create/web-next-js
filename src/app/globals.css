@@ -1164,7 +1164,7 @@ html body :is(#clients, #tech-stack, #faq, #testimonials) > div[aria-hidden="tru
   filter: brightness(1.28) saturate(1.95) !important;
   opacity: 0.9 !important;
 }
-html body section#clients [class*="logo"] img {
+html body section#clients [class*="logo"] img:not([class*="snapshot"]) {
   filter: brightness(0) invert(1) !important;
   opacity: 0.9 !important;
 }

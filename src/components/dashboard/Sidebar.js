@@ -260,7 +260,7 @@ function NavItem({ item, pathname, hasModuleAccess }) {
     borderRadius: '12px',
     backgroundColor: 'transparent',
     border: '1px solid transparent',
-    color: '#1e293b',
+    color: '#cbd5e1',
     fontWeight: 500,
     display: 'flex',
     width: '100%',
@@ -521,7 +521,7 @@ export default function Sidebar({ mobileMenuOpen, setMobileMenuOpen }) {
         <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 lg:group-hover:px-4 py-2 space-y-8 no-scrollbar transition-all duration-300">
 
           {/* Main menu */}
-          <section>
+          <div>
             <p className="section-title text-xs font-bold text-slate-500 uppercase tracking-widest px-2 mb-4 overflow-hidden transition-all duration-300 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:h-0 lg:group-hover:h-auto">
               Main Menu
             </p>
@@ -535,11 +535,11 @@ export default function Sidebar({ mobileMenuOpen, setMobileMenuOpen }) {
                 />
               ))}
             </nav>
-          </section>
+          </div>
 
           {/* Admin section */}
           {isSuperAdmin?.() && (
-            <section>
+            <div>
               <p className="section-title text-xs font-bold text-slate-500 uppercase tracking-widest px-2 mb-4 overflow-hidden transition-all duration-300 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:h-0 lg:group-hover:h-auto">
                 Administration
               </p>
@@ -553,7 +553,7 @@ export default function Sidebar({ mobileMenuOpen, setMobileMenuOpen }) {
                   />
                 ))}
               </nav>
-            </section>
+            </div>
           )}
         </div>
 

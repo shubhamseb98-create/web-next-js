@@ -133,13 +133,17 @@
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
+.card:hover .title,
+:global(body) .card .title.title.title.title.title.title.title.title {
+  color: var(--hover-text, #111827) !important;
+}
+
 .card:hover .title {
   transform: translateY(-2px);
-  color: #ffffff !important;
 }
 
 .description {
-  color: #ffffff !important;
+  color: var(--hover-text, #4b5563);
   margin-top: 1.25rem;
   font-size: 0.98rem;
   line-height: 1.6;
@@ -155,9 +159,10 @@
   transform: translateX(-16px);
 }
 
-.card:hover .description {
+.card:hover .description,
+:global(body) .card:hover .description.description.description {
   opacity: 1 !important;
-  color: #ffffff !important;
+  color: var(--hover-text, #4b5563);
   transform: translateX(0);
 }
 

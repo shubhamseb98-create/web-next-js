@@ -407,7 +407,8 @@
   min-width: 0;
 }
 
-.clientTitle {
+.clientTitle,
+:global(body #clients) .tooltipFooter .clientTitle {
   font-size: 12px;
   font-weight: 700;
   color: #ffffff !important;

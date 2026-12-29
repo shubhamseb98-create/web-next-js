@@ -90,6 +90,19 @@ function DashboardShell({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const root = document.documentElement;
+    const prevColor = document.body.style.color;
+    document.body.style.color = '#f8fafc';
+    root.style.setProperty('--foreground', '#f8fafc');
+    root.style.setProperty('--muted-foreground', '#94a3b8');
+    return () => {
+      document.body.style.color = prevColor;
+      root.style.removeProperty('--foreground');
+      root.style.removeProperty('--muted-foreground');
+    };
+  }, []);
+
   // Check if current route is allowed for this user
   let isAllowed = true;
   if (user && !isSuperAdmin?.()) {
@@ -106,7 +119,15 @@ function DashboardShell({ children }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground font-inter antialiased transition-colors duration-200">
+    <div
+      className="flex min-h-screen bg-background text-foreground font-inter antialiased transition-colors duration-200"
+      style={{
+        '--foreground': '#f8fafc',
+        '--muted-foreground': '#94a3b8',
+        '--card-foreground': '#f8fafc',
+        '--border': 'rgba(255, 255, 255, 0.14)',
+      }}
+    >
       <Sidebar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       <div className="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
         <Topbar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />

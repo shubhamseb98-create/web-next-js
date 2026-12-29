@@ -177,7 +177,7 @@ const ServicesGrid = ({ servicesData, homeExtraData }) => {
               {serviceIcon}
             </div>
           </div>
-          <h3 className={styles.title} style={{ color: service.hoverTextColor === '#ffffff' ? '#ffffff' : '#111827' }}>{service.title}</h3>
+          <div className={styles.title} style={{ color: service.hoverTextColor === '#ffffff' ? '#ffffff' : '#111827' }}>{service.title}</div>
           <div className={styles.description} dangerouslySetInnerHTML={{ __html: desc }} />
           <div className={styles.cardHoverArrow}>
             <span className={styles.expandText}>Explore Service</span>

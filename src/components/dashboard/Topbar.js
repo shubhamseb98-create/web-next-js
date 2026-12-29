@@ -109,7 +109,7 @@ export default function Topbar({ mobileMenuOpen, setMobileMenuOpen }) {
           <button
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
             className="p-2 text-muted-foreground hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#e2e8f0' }}
           >
             {resolvedTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
@@ -117,7 +117,7 @@ export default function Topbar({ mobileMenuOpen, setMobileMenuOpen }) {
 
         {/* Notifications — only visible if user has enquiries module access */}
         {hasModuleAccess('enquiries') && (
-          <Link href="/dashboard/enquiries" className="relative p-2 text-muted-foreground hover:bg-muted rounded-full transition-colors flex items-center justify-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+          <Link href="/dashboard/enquiries" className="relative p-2 text-muted-foreground hover:bg-muted rounded-full transition-colors flex items-center justify-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', color: '#e2e8f0' }}>
             <Bell className="w-5 h-5" />
             {newEnquiriesCount > 0 && (
               <span className="absolute top-0.5 right-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white shadow-sm border-2 border-background" style={{ position: 'absolute', top: '2px', right: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: '16px', height: '16px', borderRadius: '50%', backgroundColor: '#ef4444', color: 'white', fontSize: '9px', fontWeight: 'bold' }}>
@@ -135,8 +135,8 @@ export default function Topbar({ mobileMenuOpen, setMobileMenuOpen }) {
             style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'transparent', border: 'none', cursor: 'pointer', outline: 'none' }}
           >
             <div className="hidden sm:block text-right" style={{ textAlign: 'right' }}>
-              <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--foreground)', lineHeight: 1.2, margin: 0 }}>{displayName}</p>
-              <p style={{ fontSize: '12px', color: 'var(--muted-foreground)', lineHeight: 1.2, margin: 0 }}>{user?.role === 'super_admin' ? 'Super Admin' : 'Admin'}</p>
+              <p style={{ fontSize: '14px', fontWeight: 600, color: '#ffffff', lineHeight: 1.2, margin: 0 }}>{displayName}</p>
+              <p style={{ fontSize: '12px', color: '#94a3b8', lineHeight: 1.2, margin: 0 }}>{user?.role === 'super_admin' ? 'Super Admin' : 'Admin'}</p>
             </div>
             <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#52a436', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '14px', fontWeight: 'bold', border: '2px solid var(--background)', overflow: 'hidden', flexShrink: 0 }}>
               {avatarSrc ? (

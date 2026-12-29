@@ -357,7 +357,7 @@ export default function VideoAiChatbot() {
                 boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
               }}
             />
-            <span>Ask me anything...</span>
+            <span>Let&apos;s Talk</span>
           </button>
         )}
       </div>

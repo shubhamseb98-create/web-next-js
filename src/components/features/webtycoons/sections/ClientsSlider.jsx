@@ -282,7 +282,8 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
       id="clients"
       style={{
         position: 'relative',
-        overflow: 'hidden',
+        overflowX: 'clip',
+        overflowY: 'visible',
         backgroundColor: '#050806',
       }}
     >
@@ -400,6 +401,7 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
                             alt={`${client.name} Website Snapshot`}
                             width={320}
                             height={190}
+                            unoptimized
                             className={styles.snapshotImage}
                           />
                         )}
@@ -411,7 +413,7 @@ const ClientsSlider = ({ clientsData, homeExtraData }) => {
                       {/* Details Footer */}
                       <div className={styles.tooltipFooter}>
                         <div className={styles.footerText}>
-                          <div className={styles.clientTitle}>{client.name}</div>
+                          <div className={styles.clientTitle} style={{ color: '#ffffff' }}>{client.name}</div>
                           <div className={styles.clientCat}>{clientCategory}</div>
                         </div>
                         <div className={styles.openIconWrapper}>

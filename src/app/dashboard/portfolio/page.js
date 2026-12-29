@@ -740,7 +740,7 @@ function PortfolioModal({ item, nextSort = 1, onClose, onSave, saving }) {
           </div>
 
           <div className="border border-input/60 rounded-xl p-6 bg-muted/10">
-            <label className="text-sm font-semibold mb-1 block">Project Image (Snapshot / Mockup)</label>
+            <label className="text-sm font-semibold mb-1 block text-white">Project Image (Snapshot / Mockup)</label>
             <input 
               type="file" 
               accept="image/*" 
@@ -769,7 +769,7 @@ function PortfolioModal({ item, nextSort = 1, onClose, onSave, saving }) {
             <SortInput label="Sort Order" value={form.sort} isEditing={!!item} isAuto={sortIsAuto} onManualEdit={() => setSortIsAuto(false)} onChange={v => f('sort', v)} />
             <div className="flex items-center gap-3 h-[50px] border border-input/60 rounded-xl px-4">
               <Switch checked={form.isFeatured} onCheckedChange={c => f('isFeatured', c)} />
-              <label className="text-sm font-semibold">Featured</label>
+              <label className="text-sm font-semibold text-white">Featured</label>
             </div>
           </div>
           

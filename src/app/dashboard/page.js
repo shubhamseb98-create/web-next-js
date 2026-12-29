@@ -427,7 +427,7 @@ export default function DashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                {/* Quick Navigation Links — filtered by user permissions */}
                <div>
-                 <h2 className="text-xl font-bold text-foreground mb-4">Navigation</h2>
+                 <h2 className="text-xl font-bold text-white mb-4">Navigation</h2>
                  <div className="flex flex-col space-y-1">
                    {[
                      hasModuleAccess('services')       && { label: 'Manage Services',       href: '/dashboard/services' },
@@ -465,9 +465,9 @@ export default function DashboardPage() {
                {/* Recent Enquiries */}
                <div>
                  <div className="flex items-center justify-between mb-4">
-                   <h2 className="text-xl font-bold text-foreground">Recent Enquiries</h2>
+                   <h2 className="text-xl font-bold text-white">Recent Enquiries</h2>
                    <Link href="/dashboard/enquiries">
-                     <span className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer">View All</span>
+                     <span className="text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">View All</span>
                    </Link>
                  </div>
                  
@@ -639,7 +639,7 @@ export default function DashboardPage() {
 
              {/* Top Pages */}
              <div className="pt-2">
-               <h3 className="text-lg font-bold text-foreground mb-4 px-2">Top Visited Pages</h3>
+               <h3 className="text-lg font-bold text-white mb-4 px-2">Top Visited Pages</h3>
                <div className="flex flex-col space-y-1">
                   {loading ? (
                       [...Array(5)].map((_, i) => (
@@ -653,8 +653,8 @@ export default function DashboardPage() {
                   ) : analytics?.topPages?.map((page, i) => (
                            <div key={i} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-muted/50 group transition-colors">
                               <div className="flex items-center gap-2.5">
-                                 <span className="text-xs font-bold text-muted-foreground w-4">{i + 1}.</span>
-                                 <span className="text-sm font-medium text-foreground truncate max-w-[170px]">{page.path}</span>
+                                 <span className="text-xs font-bold text-slate-400 w-4">{i + 1}.</span>
+                                 <span className="text-sm font-medium text-slate-200 truncate max-w-[170px]">{page.path}</span>
                               </div>
                               <Badge variant="secondary" className="font-mono bg-[#52a436]/10 text-[#52a436] border-0 font-bold">{page.views.toLocaleString()}</Badge>
                            </div>

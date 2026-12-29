@@ -45,7 +45,7 @@ export function SlugInput({
         required={required}
         placeholder=" "
         className={cn(
-          "block px-4 pb-2.5 pt-6 w-full text-sm text-foreground bg-muted/40 rounded-lg border appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary peer transition-colors pr-10",
+          "block px-4 pb-2.5 pt-6 w-full text-sm text-white bg-muted/40 rounded-lg border appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary peer transition-colors pr-10",
           showLinked
             ? "border-emerald-500/60 focus:border-emerald-500"
             : "border-border",
@@ -58,7 +58,7 @@ export function SlugInput({
           "absolute text-[13px] duration-200 transform -translate-y-3 scale-75 top-4 z-10 origin-[0] start-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 font-medium cursor-text peer-focus:font-semibold",
           showLinked
             ? "text-emerald-600 peer-focus:text-emerald-600"
-            : "text-muted-foreground peer-focus:text-primary"
+            : "text-slate-300 peer-focus:text-primary"
         )}
       >
         {label}
